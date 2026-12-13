@@ -89,7 +89,7 @@ sudo file -s /dev/sdc
 No partiton detected, just "data".
 
 ##  FIXING PARTITION ATTEMPTS
-Download [TestDisk](https://www.cgsecurity.org/wiki/TestDisk_Download) and try to anlyse the sdcard.
+Download [TestDisk](https://www.cgsecurity.org/wiki/TestDisk_Download) and try to analyse the sdcard.
 
 In MBR mode : it founds a FAT32 at the end of the sdcard. It can be fixed, and then readable from your OS. The roms live there. Its size can be increase to the max of the sdcard. The system remain functionnal. It's great. You'll be able to add/remove games roms.
 
