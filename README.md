@@ -106,6 +106,7 @@ It's using u-boot.
 There is the sunxi mbr partition table :
 
 `xxd -s 20971520 -l 1024 r36s_fakeclone_orig.img`
+```
 01400000: 53e7 384a 0002 0000 736f 6674 7734 3131  S.8J....softw411
 01400010: 0400 0000 0000 0000 0700 0000 0000 0000  ................
 01400020: 0000 0000 0004 0000 0000 0000 0020 0000  ............. ..
@@ -170,6 +171,7 @@ There is the sunxi mbr partition table :
 014003d0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
 014003e0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
 014003f0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+```
 
 The OS is a batocera linux embbed in squashfs, we can make an image and explore it. We could even modify it, rebuild it, change it completely, and re-flash it... I didn't tried yet. Just keep in mind the sizes and positions here are corresponding to my system image, and will probably not work on other system images.
 
