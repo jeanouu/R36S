@@ -55,9 +55,11 @@ Bus 003 Device 003: ID 1f3a:efe8 Allwinner Technology sunxi SoC OTG connector in
 
 `sudo apt install sunxi-tools`
 `sudo sunxi-fel version`
+
 AWUSBFEX soc=00001650(A23) 00000001 ver=0001 44 08 scratchpad=00007e00 00000000 00000000
 
 `sudo sunxi-fel spiflash-info`
+
 SPI support not implemented yet for 1650 (A23)!
 No eMMC. Everything is on the sdcard.
 
@@ -74,6 +76,7 @@ The original sdcard will die, and you'll be happy to be able to put back the ori
 The sdcard is unreadable on Linux/Windows, but the system works perfectly, so the data is there and very ok.
 
 `lsblk /dev/sdc`
+
 NAME MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 sdc    8:32   1 14,8G  0 disk 
 
@@ -99,11 +102,9 @@ BATOCERA (FAT)	1108082688	1242300416	FAT
 SHARE (ext4, 1 Gio)	1242300416	2316042240	EXT4
 ROMS (FAT32, 13 Go)	2316042240	end	FAT32
 
-Analyzing the strings in the image, I found few interesting stuff.
+Analyzing the strings in the image, I found few interesting stuff. It's using ANDROID! / U-boot bootloader and ARM OpenWrt Linux-3.4.39 kernel.
 
-It's using u-boot.
-
-There is the sunxi mbr partition table :
+And there is the sunxi mbr partition table :
 
 `xxd -s 20971520 -l 1024 r36s_fakeclone_orig.img`
 ```
@@ -178,6 +179,7 @@ The OS is a batocera linux embbed in squashfs, we can make an image and explore 
 `dd if=r36s_fakeclone_orig.img of=rootfs.sqfs bs=512 skip=67072 count=1958240 status=progress`
 
 `unsquashfs -s rootfs.sqfs`
+
 Creation or last append time Mon Sep 28 05:34:32 2026
 Filesystem size 1002618628 bytes (979119.75 Kbytes / 956.17 Mbytes)
 Compression zstd
@@ -202,6 +204,7 @@ There is another little squashfs containing the fake ArkOS boot animation :
 `dd if=r36s_fakeclone_orig.img of=small.sqfs bs=1 skip=1110170112 count=4629 status=progress`
 
 `unsquashfs -s small.sqfs`
+
 Found a valid SQUASHFS 4:0 superblock on small.sqfs.
 Creation or last append time Mon Sep 28 05:34:34 2026
 Filesystem size 4629 bytes (4.52 Kbytes / 0.00 Mbytes)
@@ -254,16 +257,21 @@ Maybe it can be done simply from gparted GUI, but there is how I proceed :
 Be sure to umount the partition first, and let's assume it's on /dev/sdc1.
 
 Check the disk:
+
 `sudo fsck.vfat -r /dev/sdc1`
 
 Repair the errors:
+
 `sudo fsck.vfat -n /dev/sdc1`
 
 Increase size in partition table:
+
 `sudo sfdisk --no-reread -N 1 /dev/sdc <<< "start=4524032, size=26605568, type=c"`
 
 Increase the fat size to the max:
+
 `sudo fatresize -s 13622050816 /dev/sdc1`
+
 Unfortunately it didn't work for me, so I fixed this directly in gparted. It didn't break the boot, fine :)
 
 ## VARIOUS BATOCERA STUFF
