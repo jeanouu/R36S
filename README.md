@@ -89,18 +89,20 @@ sudo file -s /dev/sdc
 No partiton detected, just "data".
 
 ##  FIXING PARTITION ATTEMPTS
-Download [testdisk](https://www.cgsecurity.org/wiki/TestDisk_Download) 
+Download [TestDisk](https://www.cgsecurity.org/wiki/TestDisk_Download) and try to anlyse the sdcard.
 
 In MBR mode : it founds a FAT32 at the end of the sdcard. It can be fixed, and then readable from your OS. The roms live there. Its size can be increase to the max of the sdcard. The system remain functionnal. It's great. You'll be able to add/remove games roms.
 
 In GPT mode : if founds more partitions, but if after fixing them, the system won't boot. The GPT table overwritte the sunxi mbr table, that is used to boot. I tried to reduce GPT table size, rewrite the broken part of the bootloader, but it didn't work too. Anyway, there are the partitions found this way :
 
+```
 Zone	Start (octets)	End (octets) 
 VOLUMN (FAT)	21495808	155713536	FAT
 952Mo RAW	155713536	1108082688	RAW
 BATOCERA (FAT)	1108082688	1242300416	FAT
 SHARE (ext4, 1 Gio)	1242300416	2316042240	EXT4
 ROMS (FAT32, 13 Go)	2316042240	end	FAT32
+```
 
 Analyzing the strings in the image, I found few interesting stuff. It's using ANDROID! / U-boot bootloader and ARM OpenWrt Linux-3.4.39 kernel.
 
@@ -179,7 +181,7 @@ The OS is a batocera linux embbed in squashfs, we can make an image and explore 
 `dd if=r36s_fakeclone_orig.img of=rootfs.sqfs bs=512 skip=67072 count=1958240 status=progress`
 
 `unsquashfs -s rootfs.sqfs`
-
+```
 Creation or last append time Mon Sep 28 05:34:32 2026
 Filesystem size 1002618628 bytes (979119.75 Kbytes / 956.17 Mbytes)
 Compression zstd
@@ -196,6 +198,7 @@ Number of fragments 2355
 Number of inodes 55653
 Number of ids 3
 Number of xattr ids 0
+```
 
 `unsquashfs -d rootfs_out rootfs.sqfs`
 
@@ -204,7 +207,7 @@ There is another little squashfs containing the fake ArkOS boot animation :
 `dd if=r36s_fakeclone_orig.img of=small.sqfs bs=1 skip=1110170112 count=4629 status=progress`
 
 `unsquashfs -s small.sqfs`
-
+```
 Found a valid SQUASHFS 4:0 superblock on small.sqfs.
 Creation or last append time Mon Sep 28 05:34:34 2026
 Filesystem size 4629 bytes (4.52 Kbytes / 0.00 Mbytes)
@@ -223,7 +226,7 @@ Number of inodes 6
 Number of ids 1
 Number of xattr ids 0
 unsquashfs -d small_out small.sqfs
-
+```
 
 The SHARE ext4 volum can be mount on Linux. It contains Batocera userdata. Unlike the system that is a readonly squashfs, this volumn can be mount in rw and then modified. You may need to check and repair the filesystem. Be sure the volum is not mount before.
 
@@ -251,8 +254,7 @@ sudo losetup -d /dev/loop0
 
 
 ## EXTENDING THE ROM FAT32 PARTITION
-It's usefull after burning the original image into a bigger sdcard, or to get the lost space of the end of the original 16Gb sdcard for me.
-Maybe it can be done simply from gparted GUI, but there is how I proceed :
+It's usefull after burning the original image into a bigger sdcard, or to get the lost space of the end of the original 16Gb sdcard for me. Maybe it can be done simply from gparted GUI, but there is how I proceed :
 
 Be sure to umount the partition first, and let's assume it's on /dev/sdc1.
 
@@ -275,9 +277,7 @@ Increase the fat size to the max:
 Unfortunately it didn't work for me, so I fixed this directly in gparted. It didn't break the boot, fine :)
 
 ## VARIOUS BATOCERA STUFF
-I tried to activate od-commander, adding a .odc file in /roms/odcommander
-The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station).
-As long as there is no log, it's hard to debug...
+I tried to activate od-commander, adding a .odc file in /roms/odcommander. The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station). As long as there is no log, it's hard to debug...
 
 ## IDEAS / TODO / ROADMAP
 - Checking the exact hardware specs, especially the RAM
