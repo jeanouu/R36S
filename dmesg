@@ -1,0 +1,603 @@
+[    0.000000] Booting Linux on physical CPU 0
+[    0.000000] Initializing cgroup subsys cpuset
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Linux version 3.4.39 (nas@ubuntu-builder) (gcc version 6.4.1 (OpenWrt/Linaro GCC 6.4-2017.11 2017-11) ) #50 SMP PREEMPT Fri Sep 18 14:43:00 UTC 2026
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] Machine: sun8i
+[    0.000000] Initialized persistent memory from 43080800-430907ff
+[    0.000000] cma: CMA: reserved 128 MiB at 58000000
+[    0.000000] Memory policy: ECC disabled, Data cache writealloc
+[    0.000000] On node 0 totalpages: 131072
+[    0.000000] free_area_init_node: node 0, pgdat c0790c80, node_mem_map c07dc000
+[    0.000000]   Normal zone: 1024 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 130048 pages, LIFO batch:31
+[    0.000000] script_init enter!
+[    0.000000] script_init exit!
+[    0.000000] PERCPU: Embedded 7 pages/cpu @c0bef000 s6528 r8192 d13952 u32768
+[    0.000000] pcpu-alloc: s6528 r8192 d13952 u32768 alloc=8*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 130048
+[    0.000000] Kernel command line: boot_type=1 disp_para=100 fb_base=0x46400000 cfg_base=0x0 cfg_size=0x0 config_size=38912 boot.serialno=000000000000ffffc000 console=ttyS2,115200 root=/dev/mmcblk0p5 rootwait init=/sbin/init rdinit=/init ion_cma_list=8m,32m,64m,128m,256m loglevel=4 partitions=boot-res@mmcblk0p1:env@mmcblk0p2:boot@mmcblk0p3:emusystem@mmcblk0p4:rootfs@mmcblk0p5:rootfs_data@mmcblk0p6:UDISK@mmcblk0p7 emusystem=/dev/mmcblk0p4 userdata=/dev/mmcblk0p6 gpt=1 fsck=/dev/mmcblk0p5,/dev/mmcblk0p6 systemd.unified_cgroup_hierarchy=0 systemd.debug_shell=ttyS2
+[    0.000000] PID hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes)
+[    0.000000] Memory: 512MB = 512MB total
+[    0.000000] Memory: 359584k/359584k available, 164704k reserved, 0K highmem
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+[    0.000000]     fixmap  : 0xfff00000 - 0xfffe0000   ( 896 kB)
+[    0.000000]     vmalloc : 0xe0800000 - 0xff000000   ( 488 MB)
+[    0.000000]     lowmem  : 0xc0000000 - 0xe0000000   ( 512 MB)
+[    0.000000]     pkmap   : 0xbfe00000 - 0xc0000000   (   2 MB)
+[    0.000000]     modules : 0xbf000000 - 0xbfe00000   (  14 MB)
+[    0.000000]       .text : 0xc0008000 - 0xc0654000   (6448 kB)
+[    0.000000]       .init : 0xc0654000 - 0xc067e980   ( 171 kB)
+[    0.000000]       .data : 0xc0680000 - 0xc07919e0   (1095 kB)
+[    0.000000]        .bss : 0xc0791a04 - 0xc07db360   ( 295 kB)
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] NR_IRQS:416
+[    0.000000] Architected local timer running at 24.00MHz.
+[    0.000000] Switching to timer-based delay loop
+[    0.000000] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 178956ms
+[    0.000000] Console: colour dummy device 80x30
+[    0.000200] Calibrating delay loop (skipped), value calculated using timer frequency.. 4800.00 BogoMIPS (lpj=24000000)
+[    0.000220] pid_max: default: 4096 minimum: 301
+[    0.000416] Mount-cache hash table entries: 512
+[    0.001336] Initializing cgroup subsys debug
+[    0.001352] Initializing cgroup subsys cpuacct
+[    0.001361] Initializing cgroup subsys freezer
+[    0.001401] CPU: Testing write buffer coherency: ok
+[    0.001659] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.001671] [sunxi_smp_prepare_cpus] enter
+[    0.001706] Setting up static identity map for 0x404ca550 - 0x404ca5a8
+[    0.004392] CPU1: Booted secondary processor
+[    0.004456] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.004489] Brought up 2 CPUs
+[    0.004489] SMP: Total of 2 processors activated (9600.00 BogoMIPS).
+[    0.004489] devtmpfs: initialized
+[    0.004489] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.004489] pinctrl core: initialized pinctrl subsystem
+[    0.014693] NET: Registered protocol family 16
+[    0.015642] DMA: preallocated 2048 KiB pool for atomic coherent allocations
+[    0.015642] script_sysfs_init success
+[    0.015642] sunxi_dump_init success
+[    0.015642] gpiochip_add: registered GPIOs 0 to 383 on device: sunxi-pinctrl
+[    0.015642] sunxi-pinctrl sunxi-pinctrl: initialized sunXi PIO driver
+[    0.020256] gpiochip_add: registered GPIOs 1024 to 1031 on device: axp-pinctrl
+[    0.021162] sunxi_dev_init 677 gpio_buttons_data.nbuttons=17 
+[    0.021175] sunxi_dev_init 685 gpio_buttons_data.poll_interval=3 
+[    0.021196] sunxi_dev_init 727 gpio_buttons[i].gpio=199 gpio_buttons[i].code=304 gpio_buttons[i].debounce_interval=5
+[    0.021217] sunxi_dev_init 727 gpio_buttons[i].gpio=198 gpio_buttons[i].code=305 gpio_buttons[i].debounce_interval=5
+[    0.021237] sunxi_dev_init 727 gpio_buttons[i].gpio=201 gpio_buttons[i].code=307 gpio_buttons[i].debounce_interval=5
+[    0.021258] sunxi_dev_init 727 gpio_buttons[i].gpio=200 gpio_buttons[i].code=308 gpio_buttons[i].debounce_interval=5
+[    0.021279] sunxi_dev_init 727 gpio_buttons[i].gpio=35 gpio_buttons[i].code=310 gpio_buttons[i].debounce_interval=5
+[    0.021299] sunxi_dev_init 727 gpio_buttons[i].gpio=37 gpio_buttons[i].code=311 gpio_buttons[i].debounce_interval=5
+[    0.021320] sunxi_dev_init 727 gpio_buttons[i].gpio=34 gpio_buttons[i].code=312 gpio_buttons[i].debounce_interval=5
+[    0.021340] sunxi_dev_init 727 gpio_buttons[i].gpio=36 gpio_buttons[i].code=313 gpio_buttons[i].debounce_interval=5
+[    0.021361] sunxi_dev_init 727 gpio_buttons[i].gpio=142 gpio_buttons[i].code=314 gpio_buttons[i].debounce_interval=5
+[    0.021381] sunxi_dev_init 727 gpio_buttons[i].gpio=144 gpio_buttons[i].code=315 gpio_buttons[i].debounce_interval=5
+[    0.021402] sunxi_dev_init 727 gpio_buttons[i].gpio=134 gpio_buttons[i].code=317 gpio_buttons[i].debounce_interval=5
+[    0.021422] sunxi_dev_init 727 gpio_buttons[i].gpio=136 gpio_buttons[i].code=318 gpio_buttons[i].debounce_interval=5
+[    0.021443] sunxi_dev_init 727 gpio_buttons[i].gpio=145 gpio_buttons[i].code=704 gpio_buttons[i].debounce_interval=5
+[    0.021464] sunxi_dev_init 727 gpio_buttons[i].gpio=131 gpio_buttons[i].code=544 gpio_buttons[i].debounce_interval=0
+[    0.021484] sunxi_dev_init 727 gpio_buttons[i].gpio=133 gpio_buttons[i].code=545 gpio_buttons[i].debounce_interval=0
+[    0.021505] sunxi_dev_init 727 gpio_buttons[i].gpio=132 gpio_buttons[i].code=546 gpio_buttons[i].debounce_interval=0
+[    0.021526] sunxi_dev_init 727 gpio_buttons[i].gpio=135 gpio_buttons[i].code=547 gpio_buttons[i].debounce_interval=0
+[    0.021863] persistent_ram: uncorrectable error in header
+[    0.021875] persistent_ram: no valid data in buffer (sig = 0x6efbbd76)
+[    0.021957] console [ram-1] enabled
+[    0.022201] [sunxi-module]: [sunxi-module.0] probe success
+[    0.022240] script config pll3 to 297 Mhz
+[    0.022253] script config pll4 to 300 Mhz
+[    0.022281] script config pll6 to 600 Mhz
+[    0.022293] script config pll8 to 408 Mhz
+[    0.022309] script config pll9 to 480 Mhz
+[    0.022320] script config pll10 to 468 Mhz
+[    0.022600] sunxi_default_clk_init
+[    0.022607] try to set pll6ahb1 to 200000000
+[    0.022624] try to set ahb clk source to pll6ahb1
+[    0.022632] set ahb clk source to pll6ahb1
+[    0.022640] try to set ahb1 to 200000000
+[    0.022650] try to set apb1 to 100000000
+[    0.027678] bio: create slab <bio-0> at 0
+[    0.027942] [ARISC] :sunxi-arisc driver v1.01
+[    0.028227] [ARISC WARING] :sys_config.fex have no arisc s_jtag0 config!
+[    0.038651] [ARISC] :arisc version: [v0.1.33]
+[    0.045993] [ARISC] :sunxi-arisc driver v1.01 startup succeeded
+[    0.046095] pwm module init!
+[    0.046229] SCSI subsystem initialized
+[    0.046229] usbcore: registered new interface driver usbfs
+[    0.046229] usbcore: registered new interface driver hub
+[    0.046229] usbcore: registered new device driver usb
+[    0.046229] twi_chan_cfg()348 - [twi0] has no twi_regulator.
+[    0.046229] twi_chan_cfg()348 - [twi1] has no twi_regulator.
+[    0.046229] twi_chan_cfg()348 - [twi2] has no twi_regulator.
+[    0.046229] Linux video capture interface: v2.00
+[    0.046229] [axp22_init_chip] read axp22 ic type=0x6
+[    0.051808] current_limit = 700000
+[    0.060299] Advanced Linux Sound Architecture Driver Version 1.0.25.
+[    0.060854] Bluetooth: Core ver 2.22
+[    0.060906] NET: Registered protocol family 31
+[    0.060914] Bluetooth: HCI device and connection manager initialized
+[    0.060926] Bluetooth: HCI socket layer initialized
+[    0.060935] Bluetooth: L2CAP socket layer initialized
+[    0.060978] Bluetooth: SCO socket layer initialized
+[    0.061241] cfg80211: Calling CRDA to update world regulatory domain
+[    0.061476] Switching to clocksource arch_sys_counter
+[    0.061476] FS-Cache: Loaded
+[    0.061476] CacheFiles: Loaded
+[    0.069824] hci: ERR: get ehci1 abh clk failed.
+[    0.069952] hci: ERR: clock_init failed
+[    0.070126] hci: ERR: get ohci1 abh clk failed.
+[    0.070333] hci: ERR: clock_init failed
+[    0.071416] NET: Registered protocol family 2
+[    0.071683] IP route cache hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.072223] TCP established hash table entries: 16384 (order: 5, 131072 bytes)
+[    0.072480] TCP bind hash table entries: 16384 (order: 5, 196608 bytes)
+[    0.072762] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.072773] TCP: reno registered
+[    0.073031] NET: Registered protocol family 1
+[    0.073241] Unpacking initramfs...
+[    0.095269] Freeing initrd memory: 4204K
+[    0.095787] [pm]aw_pm_init!
+[    0.095799] standby_mode = 1. 
+[    0.095806] wakeup src cnt is : 3. 
+[    0.095817] [exstandby]leave extended_standby_enable_wakeup_src : event 0x800000
+[    0.095827] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_map 0x80
+[    0.095838] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_group 0x0
+[    0.095848] [exstandby]leave extended_standby_enable_wakeup_src : event 0x800000
+[    0.095857] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_map 0x280
+[    0.095867] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_group 0x0
+[    0.095878] [exstandby]leave extended_standby_enable_wakeup_src : event 0x800000
+[    0.095888] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_map 0x284
+[    0.095897] [exstandby]leave extended_standby_enable_wakeup_src : wakeup_gpio_group 0x0
+[    0.095946] sunxi_reg_init enter
+[    0.096825] audit: initializing netlink socket (disabled)
+[    0.096878] type=2000 audit(0.090:1): initialized
+[    0.098181] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.098240] exFAT: file-system version 2.2.0-3arter97
+[    0.098683] msgmni has been set to 966
+[    0.099971] io scheduler noop registered
+[    0.099983] io scheduler deadline registered
+[    0.100119] io scheduler cfq registered (default)
+[    0.100148] [DISP]disp_module_init
+[    0.100581] [DISP]disp_probe
+[    0.100615] [DISP] BE handoff entry: mode=00000103 addr0=32008000 addr_hi=00000000 regbuf=12060802
+[    0.100635] [DISP] smooth boot requested, fb_base=0x46400000
+[    0.100891] cfg_base:0x0, cfg_size:0
+[    0.100906] vmalloc: allocation failure: 0 bytes
+[    0.100915] swapper/0: page allocation failure: order:0, mode:0xd2
+[    0.100926] [DISP WRN] file:drivers/video/sunxi/legacy/disp/de_bsp/de/disp_lcd.c,line:1335:    fb_map_kernel failed, paddr=0x  (null),size=0x0
+[    0.100984] Error: No panel config loaded
+[    0.100992] Error: Panel config is not exist,used default!!!
+[    0.101486] [DISP]==Fb_Init==
+[    0.287549] [DISP] copied boot layer 640x480 at (0,0) to fb0
+[    0.308115] [sun8i] released boot framebuffer
+[    0.308131] [DISP] smooth boot handoff complete on screen 0
+[    0.309685] [DISP]disp_probe finish
+[    0.309868] [DISP]capture_module_init
+[    0.310245] [DISP]capture_probe
+[    0.310274] [DISP]==capture finish==
+[    0.310282] [DISP]==disp_module_init finish==
+[    0.310500] sw_uart_get_devinfo()2038 - uart2 has no uart_regulator.
+[    0.310821] uart2: ttyS2 at MMIO 0x1c28800 (irq = 34) is a SUNXI
+[    0.310833] sw_uart_pm()1296 - uart2 clk is already enable
+[    0.310852] sw_console_setup()1696 - console setup baud 115200 parity n bits 8, flow n
+[    0.329889] console [ttyS2] enabled
+[    0.334619] loop: module loaded
+[    0.334844] [rf_pm]: select module num is 3
+[    0.334853] [rf_pm]: module power1 name axp22_dldo1
+[    0.334863] [rf_pm]: module power1 vol 3300000
+[    0.334871] [rf_pm]: module power2 name axp22_dldo2
+[    0.334880] [rf_pm]: module power2 vol 3300000
+[    0.334887] [rf_pm]: failed to fetch module_power3
+[    0.334895] [rf_pm]: failed to fetch module_power3_vol
+[    0.334903] [rf_pm]: mod has no power_switch gpio
+[    0.334910] [rf_pm]: mod has no chip_en gpio
+[    0.334917] [rf_pm]: failed to fetch lpo_use_apclk
+[    0.334924] [rf_pm]: lpo_use_apclk: (null)
+[    0.334933] scene_lock_init name=rf_pm
+[    0.334971] [wifi_pm]: get wl_reg_on gpio failed
+[    0.335139] [wifi_pm]: wifi gpio init is OK !!
+[    0.335171] [rfkill]: init no bt used in configuration
+[    0.365683] [HuiLanTech] verify success!
+[    0.366110]  result Data : 0x08 0x27 
+[    0.366386]  result Data : 0x09 0x13 
+[    0.366659]  result Data : 0x08 0x53 
+[    0.366933]  result Data : 0x07 0x3f 
+[    0.367174] sunxi_spi_chan_cfg()1389 - [spi-0] has no spi_regulator.
+[    0.367202] tun: Universal TUN/TAP device driver, 1.6
+[    0.367210] tun: (C) 1999-2004 Max Krasnyansky <maxk@qualcomm.com>
+[    0.367436] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    0.387542] sunxi-ehci sunxi-ehci.1: SW USB2.0 'Enhanced' Host Controller (EHCI) Driver
+[    0.387576] sunxi-ehci sunxi-ehci.1: new USB bus registered, assigned bus number 1
+[    0.388155] sunxi-ehci sunxi-ehci.1: irq 104, io mem 0xf1c1a000
+[    0.400054] sunxi-ehci sunxi-ehci.1: USB 0.0 started, EHCI 1.00
+[    0.400680] hub 1-0:1.0: USB hub found
+[    0.400704] hub 1-0:1.0: 1 port detected
+[    0.401100] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    0.421202] sunxi-ohci sunxi-ohci.1: SW USB2.0 'Open' Host Controller (OHCI) Driver
+[    0.421232] sunxi-ohci sunxi-ohci.1: new USB bus registered, assigned bus number 2
+[    0.421273] sunxi-ohci sunxi-ohci.1: irq 105, io mem 0xf1c1a400
+[    0.484565] hub 2-0:1.0: USB hub found
+[    0.484596] hub 2-0:1.0: 1 port detected
+[    0.485058] usbcore: registered new interface driver cdc_acm
+[    0.485069] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    0.485117] usbcore: registered new interface driver cdc_wdm
+[    0.485126] Initializing USB Mass Storage driver...
+[    0.485220] usbcore: registered new interface driver usb-storage
+[    0.485230] USB Mass Storage support registered.
+[    0.485281] usbcore: registered new interface driver ums-sddr09
+[    0.485321] usbcore: registered new interface driver ums-sddr55
+[    0.485437] usbcore: registered new interface driver usbserial
+[    0.485447] usbserial: USB Serial Driver core
+[    0.485493] usbcore: registered new interface driver option
+[    0.485532] USB Serial support registered for GSM modem (1-port)
+[    0.485937] file system registered
+[    0.487598] android_usb gadget: Mass Storage Function, version: 2009/09/11
+[    0.487613] android_usb gadget: Number of LUNs=2
+[    0.487623]  lun0: LUN: removable file: (no medium)
+[    0.487633]  lun1: LUN: removable file: (no medium)
+[    0.488069] android_usb gadget: android_usb ready
+[    0.488487] WRN:L431(drivers/usb/sunxi_usb/hcd/hcd0/sunxi_hcd0.c):get no_suspend status failed
+[    0.498363] sunxi_hcd_host0 sunxi_hcd_host0: sunxi_hcd host driver
+[    0.498381] sunxi_hcd_host0 sunxi_hcd_host0: new USB bus registered, assigned bus number 3
+[    0.499035] hub 3-0:1.0: USB hub found
+[    0.499058] hub 3-0:1.0: 1 port detected
+[    0.499984] mousedev: PS/2 mouse device common for all mice
+[    0.500292] gpio_keys_polled_probe,122
+[    0.500308] gpio_keys_polled_probe,159, nbuttons:17
+[    0.501618] invert-absrx script_get_item err
+[    0.506490] invert-absry script_get_item err
+[    0.511384] amux->chipid : 1
+[    0.511412] get joypad-revision failed!
+[    0.516718] sunxi-rtc sunxi-rtc: rtc core: registered sunxi-rtc as rtc0
+[    0.516770] i2c /dev entries driver
+[    0.517215] sunxi cedar version 0.1 
+[    0.517270] [cedar]: install start!!!
+[    0.517492] [cedar]: install end!!!
+[    0.521386] Bluetooth: HCI UART driver ver 2.2.821e55d
+[    0.521401] Bluetooth: HCI H4 protocol initialized
+[    0.521410] rtk_btcoex: rtk_btcoex_init: version: 1.2
+[    0.521417] rtk_btcoex: create workqueue
+[    0.521423] rtk_btcoex: Coex over UDP
+[    0.521700] rtk_btcoex: alloc buffers 1408, 2240 for ev and l2
+[    0.521831] axp22_dcdc3: Failed to create debugfs directory
+[    0.524189] [mmc]: SD/MMC/SDIO Host Controller Driver(v1.126 2018-10-15 14:05) Compiled in Sep 17 2026 at 07:33:53
+[    0.524238] [mmc]: MMC host used card: 0x3, boot card: 0x1, io_card 0
+[    0.525339] [mmc]: sdc0 set ios: clk 0Hz bm OD pm OFF vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.526566] [mmc]: sdc0 set ios: clk 0Hz bm PP pm UP vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.527235] [mmc]: sdc1 set ios: clk 0Hz bm OD pm OFF vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.530000] led_sysconfig_para: led_used script_get_item  err. 
+[    0.536689] sunxi_led_init: led_sysconfig_para error
+[    0.540033] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.543114] usbcore: registered new interface driver usbhid
+[    0.543122] usbhid: USB HID core driver
+[    0.543132] zram: num_devices not specified. Using default: 1
+[    0.543138] zram: Creating 1 devices ...
+[    0.543898] Linux telephony interface: v1.00
+[    0.544202] usbcore: registered new interface driver snd-usb-audio
+[    0.545195] [audiocodec] earpiece_vol type err!
+[    0.550348] [audiocodec] pa_gpio_reverse type err!
+[    0.558707] asoc: sndcodec <-> sunxi-codec mapping ok
+[    0.559679] [audiocodec] type err!
+[    0.563592] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 52,  RTO !!
+[    0.564434] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 52,  RTO !!
+[    0.564495] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.564503] u32 classifier
+[    0.564507]     Actions configured
+[    0.564515] Netfilter messages via NETLINK v0.30.
+[    0.564567] nf_conntrack version 0.5.0 (7988 buckets, 31952 max)
+[    0.564826] ctnetlink v0.93: registering with nfnetlink.
+[    0.564863] IPVS: Registered protocols ()
+[    0.564921] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    0.565080] IPVS: Creating netns size=840 id=0
+[    0.565123] IPVS: ipvs loaded.
+[    0.565294] IPv4 over IPv4 tunneling driver
+[    0.565754] gre: GRE over IPv4 demultiplexor driver
+[    0.565766] ip_gre: GRE over IPv4 tunneling driver
+[    0.566352] ip_tables: (C) 2000-2006 Netfilter Core Team
+[    0.566511] TCP: cubic registered
+[    0.566518] Initializing XFRM netlink socket
+[    0.566546] NET: Registered protocol family 17
+[    0.566571] NET: Registered protocol family 15
+[    0.567061] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.567121] ThumbEE CPU extension supported.
+[    0.567144] Registering SWP/SWPB emulation handler
+[    0.568519] *******************Try sdio*******************
+[    0.568699] [LCD]==lcd_module_init==
+[    0.568917] [LCD]==lcd_module_init finish==
+[    0.569343] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 5,  RTO !!
+[    0.570082] sunxi-rtc sunxi-rtc: setting system clock to 2026-12-14 19:40:05 UTC (1797277205)
+[    0.570115] ths_fetch_sysconfig_para: type err  device_used = 1. 
+[    0.576999] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 5,  RTO !!
+[    0.577028] <6>ths_fetch_sysconfig_para: type err ths_trip1_count = 1. 
+[    0.584568] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 5,  RTO !!
+[    0.584639] ths_fetch_sysconfig_para: type err ths_trip1_0 = 1. 
+[    0.591512] [mmc]: *** sunxi_mci_dump_errinfo(L977): smc 0 err, cmd 5,  RTO !!
+[    0.591540] *******************Try sd *******************
+[    0.591564] ths_fetch_sysconfig_para: type err ths_tri1p_1 = 1. 
+[    0.598330] ths_fetch_sysconfig_para: type err ths_trip1_2 = 1. 
+[    0.605194] ths_fetch_sysconfig_para: type err ths_trip1_3 = 1. 
+[    0.605204] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.605337] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.611992] ths_fetch_sysconfig_para: type err ths_trip1_4 = 1. 
+[    0.612998] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.618837] ths_fetch_sysconfig_para: type err ths_trip1_5 = 1. 
+[    0.625618] ths_fetch_sysconfig_para: type err ths_trip1_6 = 1. 
+[    0.632470] ths_fetch_sysconfig_para: type err ths_trip1_7 = 1. 
+[    0.639222] ths_fetch_sysconfig_para: type err ths_trip1_0_min = 1. 
+[    0.646456] ths_fetch_sysconfig_para: type err ths_trip1_0_max = 1. 
+[    0.653612] ths_fetch_sysconfig_para: type err ths_trip1_1_min = 1. 
+[    0.660857] ths_fetch_sysconfig_para: type err ths_trip1_1_max = 1. 
+[    0.668077] ths_fetch_sysconfig_para: type err ths_trip1_2_min = 1. 
+[    0.675229] ths_fetch_sysconfig_para: type err ths_trip1_2_max = 1. 
+[    0.682467] ths_fetch_sysconfig_para: type err ths_trip1_3_min = 1. 
+[    0.689615] ths_fetch_sysconfig_para: type err ths_trip1_3_max = 1. 
+[    0.696891] ths_fetch_sysconfig_para: type err ths_trip1_4_min = 1. 
+[    0.704054] ths_fetch_sysconfig_para: type err ths_trip1_4_max = 1. 
+[    0.704065] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.711316] ths_fetch_sysconfig_para: type err ths_trip1_5_min = 1. 
+[    0.711325] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[    0.718474] ths_fetch_sysconfig_para: type err ths_trip1_5_max = 1. 
+[    0.725719] ths_fetch_sysconfig_para: type err ths_trip1_6_min = 1. 
+[    0.732965] ths_fetch_sysconfig_para: type err ths_trip1_6_max = 1. 
+[    0.740124] ths_fetch_sysconfig_para: type err ths_trip2_count = 1. 
+[    0.747358] ths_fetch_sysconfig_para: type err ths_trip2_0 = 1. 
+[    0.754733] sunxi_cpu_budget_vftable_init: support only one vf_table
+[    0.754789] fetch cooler_count from sysconfig failed
+[    0.755166] CPU Budget:Register notifier
+[    0.755177] CPU Budget:register Success
+[    0.755187] sunxi-budget-cooling sunxi-budget-cooling: Cooling device registered: thermal-budget-0
+[    0.756065] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing SD-HS(SDR25) dt B
+[    0.757169] [mmc]: sdc0 set ios: clk 50000000Hz bm PP pm ON vdd 3.3V width 1 timing SD-HS(SDR25) dt B
+[    0.757368] [mmc]: sdc0 set ios: clk 50000000Hz bm PP pm ON vdd 3.3V width 4 timing SD-HS(SDR25) dt B
+[    0.757495] =========GPS========= :failed to fetch gps configuration!
+[    0.757507] mmc0: new high speed SDXC card at address aaaa
+[    0.757516] ALSA device list:
+[    0.757523]   #0: audiocodec
+[    0.758093] mmcblk0: mmc0:aaaa SN64G 59.4 GiB 
+[    0.758162] Freeing init memory: 168K
+[    0.760642] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    0.760665] GPT:30535679 != 124735487
+[    0.760673] GPT:Alternate GPT header not at the end of the disk.
+[    0.760682] GPT:30535679 != 124735487
+[    0.760689] GPT: Use GNU Parted to correct GPT errors.
+[    0.760749]  mmcblk0: p1 p2 p3 p4 p5 p6 p7
+[    0.762703] *******************sd init ok*******************
+[    1.882033] random: init urandom read with 47 bits of entropy available
+[    3.787881] Initializing Sunxi Backlight Driver
+[    3.788161] Sunxi Backlight Driver Probed
+[    3.830454] Mali<2>: Inserting Mali v900 device driver. 
+[    3.830471] Mali<2>: Compiled: Sep 15 2026, time: 12:46:01.
+[    3.830480] Mali<2>: Driver revision: r8p1-00rel0
+[    3.830487] Mali<2>: mali_module_init() registering device
+[    3.830532] Mali: ERR: ../mali-utgard-e2b5d17f20cc8aae0d6811fd31d55a207b4d0f46/driver/src/devicedrv/mali/linux/mali_platform.c
+[    3.830543]            aw_init() 672
+[    3.830546]            Failed to get regulator!
+
+[    3.830586] Mali: Set gpu frequency to 384 MHz
+[    3.831055] Mali: Mali GPU initialization finished.
+[    3.831068] Mali<2>: mali_module_init() registering driver
+[    3.831172] Mali<2>: mali_probe(): Called for platform device mali-utgard
+[    3.831315] Mali<2>: Mali SWAP: Swap out threshold vaule is 60M
+[    3.831450] Mali<2>: Mali memory settings (shared: 0x1F36D000)
+[    3.831461] Mali<2>: Using device defined frame buffer settings (0x00258000@0x58200000)
+[    3.831472] Mali<2>: Memory Validator installed for Mali physical address base=0x58200000, size=0x00258000
+[    3.831494] Mali<2>: Mali PM domain: Creating Mali PM domain (mask=0x00001000)
+[    3.831535] Mali<2>: Mali PP: Creating Mali PP core: Mali_PP0
+[    3.831545] Mali<2>: Mali PP: Base address of PP core: 0x1c48000
+[    3.831662] Mali<2>: Found Mali GPU Mali-400 MP r1p1
+[    3.832372] Mali<2>: Mali L2 cache: Created Mali_L2:  64K, 4-way, 64byte cache line,  64bit external bus
+[    3.832411] Mali<2>: Mali MMU: Creating Mali MMU: Mali_GP_MMU
+[    3.832452] Mali<2>: mali_mmu_probe_irq_acknowledge: intstat 0x3
+[    3.832463] Mali<2>: Probe: Page fault detect: PASSED
+[    3.832471] Mali<2>: Probe: Bus read error detect: PASSED
+[    3.832515] Mali<2>: Mali GP: Creating Mali GP core: Mali_GP
+[    3.832556] Mali<2>: Mali MMU: Creating Mali MMU: Mali_PP0_MMU
+[    3.832576] Mali<2>: mali_mmu_probe_irq_acknowledge: intstat 0x3
+[    3.832585] Mali<2>: Probe: Page fault detect: PASSED
+[    3.832593] Mali<2>: Probe: Bus read error detect: PASSED
+[    3.832609] Mali<2>: Mali PP: Creating Mali PP core: Mali_PP0
+[    3.832618] Mali<2>: Mali PP: Base address of PP core: 0x1c48000
+[    3.832648] Mali<2>: Mali MMU: Creating Mali MMU: Mali_PP1_MMU
+[    3.832668] Mali<2>: mali_mmu_probe_irq_acknowledge: intstat 0x3
+[    3.832677] Mali<2>: Probe: Page fault detect: PASSED
+[    3.832684] Mali<2>: Probe: Bus read error detect: PASSED
+[    3.832700] Mali<2>: Mali PP: Creating Mali PP core: Mali_PP1
+[    3.832708] Mali<2>: Mali PP: Base address of PP core: 0x1c4a000
+[    3.832736] Mali<2>: 2+0 PP cores initialized
+[    3.832753] Mali<2>: Mali GPU Timer: 500
+[    3.832763] Mali<2>: Mali GPU Utilization: Utilization handler installed 
+[    3.833313] Mali<2>: mali_probe(): Successfully initialized driver for platform device mali-utgard
+[    3.833440] Mali: Mali device driver loaded
+[    5.096897] udevd[334]: starting version 3.2.14
+[    5.105308] WRN:L431(drivers/usb/sunxi_usb/hcd/hcd0/sunxi_hcd0.c):get no_suspend status failed
+[    5.241385] udevd[335]: starting eudev-3.2.14
+[    5.570131] usb 3-1: new high-speed USB device number 2 using sunxi_hcd_host0
+[    5.711269] hub 3-1:1.0: USB hub found
+[    5.711368] hub 3-1:1.0: 5 ports detected
+[    6.240075] usb 3-1.1: new high-speed USB device number 3 using sunxi_hcd_host0
+[    6.569968] random: nonblocking pool is initialized
+[    6.751212] usbcore: registered new interface driver rtl88x2bu
+[   36.123438] fb-notifier: fb_id=255 count=0
+[   37.149586] EXT4-fs (mmcblk0p6): mounted filesystem with ordered data mode. Opts: (null)
+[   45.002453] >>>>>>>>>885,936,813,1013
+[   46.382406] Adding 131068k swap on /dev/zram0.  Priority:100 extents:1 across:131068k SS
+[   49.314343] Cannot change disksize for initialized device
+[   80.567003] netlink: 20 bytes leftover after parsing attributes.
+[   80.567021] netlink: 20 bytes leftover after parsing attributes.
+[   80.567124] netlink: 20 bytes leftover after parsing attributes.
+[  134.948145] netlink: 20 bytes leftover after parsing attributes.
+[  134.948171] netlink: 20 bytes leftover after parsing attributes.
+[  134.948304] netlink: 20 bytes leftover after parsing attributes.
+[  279.264714] netlink: 20 bytes leftover after parsing attributes.
+[  279.264731] netlink: 20 bytes leftover after parsing attributes.
+[  279.264829] netlink: 20 bytes leftover after parsing attributes.
+[  680.497115] netlink: 20 bytes leftover after parsing attributes.
+[  680.497146] netlink: 20 bytes leftover after parsing attributes.
+[  680.497274] netlink: 20 bytes leftover after parsing attributes.
+[  816.051369] [pm]valid
+[  816.051380] [pm]valid
+[  816.051384] [pm]valid
+[  816.058249] [pm]valid
+[  816.058257] [pm]valid
+[  816.058262] [pm]valid
+[  816.109996] [pm]valid
+[  816.110175] [pm]valid
+[  816.110185] [pm]valid
+[  816.116264] [pm]valid
+[  816.116282] [pm]valid
+[  816.116288] [pm]valid
+[  816.352862] [pm]valid
+[  816.352873] [pm]valid
+[  816.352878] [pm]valid
+[  816.365580] [pm]valid
+[  816.365594] [pm]valid
+[  816.365599] [pm]valid
+[  816.520540] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=0
+[  816.538641] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=0
+[  816.558749] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=0
+[  817.182945] PM: suspend entry 2026-12-14 20:07:47.560207432 UTC
+[  817.182954] [pm]valid
+[  817.182960] PM: Syncing filesystems ... done.
+[  817.183749] PM: Preparing system for mem sleep
+[  817.189984] Freezing user space processes ... (elapsed 0.001 seconds) done.
+[  817.191491] Freezing remaining freezable tasks ... (elapsed 0.001 seconds) done.
+[  817.192653] PM: Entering mem sleep
+[  817.192661] [pm]3 state begin
+[  817.192669] Suspending console(s) (use no_console_suspend to debug)
+[  817.860434] [mmc]: sdc1 set ios: clk 0Hz bm OD pm OFF vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  817.860475] [cedar] standby suspend
+[  817.860776] sw_uart_suspend()1925 - uart2 suspend
+[  817.861528] [mmc]: smc 1 suspend
+[  817.861836] [mmc]: sdc0 set ios: clk 0Hz bm OD pm OFF vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  817.862522] [DISP]disp_suspend call
+[  817.864580] [mmc]: smc 0 suspend
+[  817.870137] current_limit = 1000000
+[  818.330263] PM: suspend of devices complete after 1137.135 msecs
+[  818.330272] [pm]prepare
+[  818.330647] PM: late suspend of devices complete after 0.363 msecs
+[  818.330991] [rf_pm]: rf_pm_suspend
+[  818.331032] axp22_dldo1: Failed to create debugfs directory
+[  818.331047] axp22_dldo2: Failed to create debugfs directory
+[  818.331054] [rf_pm]: disable axp22_dldo1.
+[  818.331060] axp22_dldo1: enabler donot find
+[  818.331066] ------------[ cut here ]------------
+[  818.331087] WARNING: at drivers/regulator/core.c:2029 _regulator_disable+0x38/0xfc()
+[  818.331094] unbalanced disables for axp22_dldo1
+[  818.331099] Modules linked in: fb_notifier 88x2bu(O) mali(O) sunxi_backlight(O)
+[  818.331115] Backtrace: 
+[  818.331138] [<c0013870>] (dump_backtrace+0x0/0x104) from [<c04c2648>] (dump_stack+0x18/0x1c)
+[  818.331146]  r7:000007ed r6:c05f1a53 r5:00000009 r4:c35c5d18
+[  818.331166] [<c04c2630>] (dump_stack+0x0/0x1c) from [<c00306fc>] (warn_slowpath_common+0x54/0x6c)
+[  818.331179] [<c00306a8>] (warn_slowpath_common+0x0/0x6c) from [<c003074c>] (warn_slowpath_fmt+0x38/0x40)
+[  818.331187]  r9:c07d1e30 r8:c35c5d80 r7:00000000 r6:d7903440 r5:d7903400
+[  818.331201] r4:fffffffb
+[  818.331212] [<c0030714>] (warn_slowpath_fmt+0x0/0x40) from [<c02406e4>] (_regulator_disable+0x38/0xfc)
+[  818.331220]  r3:c0611879 r2:c05f2088
+[  818.331235] [<c02406ac>] (_regulator_disable+0x0/0xfc) from [<c02408a4>] (regulator_disable+0x58/0x90)
+[  818.331242]  r7:00000000 r6:d7903440 r5:d7384200 r4:d7903400
+[  818.331264] [<c024084c>] (regulator_disable+0x0/0x90) from [<c027d098>] (rf_module_power+0x1a4/0x1f4)
+[  818.331272]  r7:00000000 r6:c07d1e2c r5:00000000 r4:00000000
+[  818.331290] [<c027cef4>] (rf_module_power+0x0/0x1f4) from [<c027d690>] (rf_pm_suspend+0x40/0x114)
+[  818.331306] [<c027d650>] (rf_pm_suspend+0x0/0x114) from [<c02703c4>] (dpm_run_callback.isra.3+0x34/0x6c)
+[  818.331314]  r6:00000000 r5:c027d650 r4:c076f32c
+[  818.331330] [<c0270390>] (dpm_run_callback.isra.3+0x0/0x6c) from [<c027062c>] (device_resume_noirq+0x34/0xac)
+[  818.331338]  r8:c076f6c8 r7:00000002 r6:00000000 r5:c076f730 r4:c076f32c
+[  818.331359] [<c02705f8>] (device_resume_noirq+0x0/0xac) from [<c02709fc>] (dpm_suspend_end+0x1e4/0x328)
+[  818.331374] [<c0270818>] (dpm_suspend_end+0x0/0x328) from [<c006380c>] (suspend_devices_and_enter+0xb0/0x234)
+[  818.331389] [<c006375c>] (suspend_devices_and_enter+0x0/0x234) from [<c0063a94>] (enter_state+0x104/0x160)
+[  818.331397]  r9:c04cd2e8 r8:c05d4730 r7:c2cf3000 r6:c05d4730 r5:00000003
+[  818.331410] r4:00000000
+[  818.331421] [<c0063990>] (enter_state+0x0/0x160) from [<c0063b20>] (pm_suspend+0x30/0x8c)
+[  818.331428]  r7:c2cf3000 r6:00000003 r5:00000003 r4:00000003
+[  818.331446] [<c0063af0>] (pm_suspend+0x0/0x8c) from [<c0062bcc>] (state_store+0xa4/0xc0)
+[  818.331453]  r5:00000003 r4:00000003
+[  818.331470] [<c0062b28>] (state_store+0x0/0xc0) from [<c01b3568>] (kobj_attr_store+0x1c/0x28)
+[  818.331477]  r9:c01b354c r8:c35c5f78 r7:c3e48958 r6:d7823508 r5:c3e48940
+[  818.331491] r4:c0062b28
+[  818.331507] [<c01b354c>] (kobj_attr_store+0x0/0x28) from [<c01108dc>] (sysfs_write_file+0xf8/0x144)
+[  818.331514]  r5:c3e48940 r4:00000003
+[  818.331531] [<c01107e4>] (sysfs_write_file+0x0/0x144) from [<c00c4cdc>] (vfs_write+0xb8/0x134)
+[  818.331546] [<c00c4c24>] (vfs_write+0x0/0x134) from [<c00c4fa0>] (sys_write+0x44/0x70)
+[  818.331553]  r8:00000003 r7:00000000 r6:00000000 r5:00037900 r4:d7a745c0
+[  818.331574] [<c00c4f5c>] (sys_write+0x0/0x70) from [<c000f9a0>] (ret_fast_syscall+0x0/0x30)
+[  818.331582]  r8:c000fb48 r7:00000004 r6:00000001 r5:00000003 r4:00037900
+[  818.331597] ---[ end trace 430fceeec775f823 ]---
+[  818.331604] [rf_pm]: regulator_disable axp22_dldo1 fail, return -5.
+[  818.331794] PM: noirq suspend of devices complete after 1.136 msecs
+[  818.331802] [pm]prepare_late
+[  818.333946] Disabling non-boot CPUs ...
+[  818.337091] CPU1: shutdown
+[  818.337102] [hotplug]: cpu(0) try to kill cpu(1)
+[  818.337130] [hotplug]: cpu1 is killed! .
+[  818.338347] [pm]enter state 3
+[  818.338347] scence_lock: none 
+[  818.338347] wakeup_src 0x800000
+[  818.338347] wakeup_gpio_map 0x284
+[  818.338347] wakeup_gpio_group 0x0
+[  818.338347] hsr: monitor_vector 0
+[  818.338347] [pm]platform wakeup, super standby wakesource is:0x10000
+[  818.338353] Suspended for 0.000 seconds
+[  818.338418] Enabling non-boot CPUs ...
+[  818.340511] CPU1: Booted secondary processor
+[  818.341413] CPU1 is up
+[  818.341634] [rf_pm]: rf_pm_resume
+[  818.341674] axp22_dldo1: Failed to create debugfs directory
+[  818.341687] axp22_dldo2: Failed to create debugfs directory
+[  818.341694] [rf_pm]: set axp22_dldo1 to 3300000 v
+[  818.341776] [rf_pm]: enable axp22_dldo1.
+[  818.342278] [rf_pm]: set axp22_dldo2 to 3300000 v
+[  818.342344] [rf_pm]: enable axp22_dldo2.
+[  818.342840] [rf_pm]: mod info power switch -1
+[  818.343013] PM: noirq resume of devices complete after 1.586 msecs
+[  818.343452] PM: early resume of devices complete after 0.215 msecs
+[  818.343459] [pm]platform wakeup finish
+[  818.344321] [DISP]disp_resume
+[  818.345038] [mmc]: sdc0 set ios: clk 0Hz bm PP pm UP vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.345114] [mmc]: smc 1 resume
+[  818.346277] battery vol change: 56->55 
+[  818.346366] current_limit = 700000
+[  818.347167] usb usb3: root hub lost power or was reset
+[  818.364092] usb usb1: root hub lost power or was reset
+[  818.370104] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.390050] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.390169] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.392665] [mmc]: sdc0 set ios: clk 400000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.444047] usb usb2: root hub lost power or was reset
+[  818.650021] Error: No panel config loaded
+[  818.650030] [Warning]: extra dsi cmd is not exist, used default config(0x11,29)
+[  818.651503] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.651635] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing LEGACY(SDR12) dt B
+[  818.654209] [mmc]: sdc0 set ios: clk 25000000Hz bm PP pm ON vdd 3.3V width 1 timing SD-HS(SDR25) dt B
+[  818.654283] [mmc]: sdc0 set ios: clk 50000000Hz bm PP pm ON vdd 3.3V width 1 timing SD-HS(SDR25) dt B
+[  818.654398] [mmc]: sdc0 set ios: clk 50000000Hz bm PP pm ON vdd 3.3V width 4 timing SD-HS(SDR25) dt B
+[  818.654468] [mmc]: smc 0 resume
+[  818.680060] Mali: ERR: ../mali-utgard-e2b5d17f20cc8aae0d6811fd31d55a207b4d0f46/driver/src/devicedrv/mali/linux/mali_osk_pm.c
+[  818.680071]            _mali_osk_pm_dev_ref_get_async()  56
+[  818.680075]            Mali OSK PM: pm_runtime_get() returned error code -13
+
+[  818.700074] usb 3-1: reset high-speed USB device number 2 using sunxi_hcd_host0
+[  819.030169] sw_uart_resume()1967 - uart2 resume. DLH: 0, DLL: 13. 
+[  819.390071] usb 3-1.1: reset high-speed USB device number 3 using sunxi_hcd_host0
+[  819.540123] [cedar] standby resume
+[  820.120186] PM: resume of devices complete after 1776.707 msecs
+[  820.125391] [pm]aw_pm_end!
+[  820.125399] PM: Finishing wakeup.
+[  820.125405] Restarting tasks ... done.
+[  820.157795] PM: suspend exit 2026-12-14 20:16:14.365201872 UTC
+[  820.993249] [pm]valid
+[  820.993260] [pm]valid
+[  820.993265] [pm]valid
+[  820.998393] [pm]valid
+[  820.998404] [pm]valid
+[  820.998409] [pm]valid
+[  821.115789] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=600
+[  821.129617] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=600
+[  821.144698] EXT4-fs (mmcblk0p6): re-mounted. Opts: data=ordered,commit=600
+[  865.133749] netlink: 20 bytes leftover after parsing attributes.
+[  865.133766] netlink: 20 bytes leftover after parsing attributes.
+[  865.133879] netlink: 20 bytes leftover after parsing attributes.
