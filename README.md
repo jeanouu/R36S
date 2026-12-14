@@ -1,6 +1,6 @@
 ## Exploring a fake R36S Batocera Clone
 
-> **Scope:** This repo is a short analyze of an unusual R36S clone console I get from Aliexpress. It looks like some Gaminja Clone, but it's not exactly the same (A33 chip, slightly different motherboard...).
+> **Scope:** This repo is a short analyze of an unusual R36S clone console I get from Aliexpress. It looks like some Gaminja Clone, but it's not exactly the same (A23 chip insted of A33, slightly different motherboard...).
 
 ##  DISCLAIMER
 This research documents the device's filesystem structure, partition layout, boot chain, operation system, and configuration management, conducted on personally owned hardware for interoperability and right-to-repair purposes. I'm not responsible of your usage of the information presented below.
@@ -252,6 +252,195 @@ sudo umount /mnt/sw
 sudo losetup -d /dev/loop0
 ```
 
+Volumn and Batocera boot partitons can be accessed/closed the same way.
+```
+sudo losetup -o 21495808 --sizelimit 134217728 -f --show /dev/sdc
+sudo mount -o rw /dev/loop1 /mnt/volumn
+
+sudo losetup -o 1108082688 --sizelimit 134217728 -f --show /dev/sdc
+sudo mount -o rw /dev/loop2 /mnt/batocera
+
+sync
+sudo umount /mnt/volumn
+sudo losetup -d /dev/loop1
+sudo umount /mnt/batocera
+sudo losetup -d /dev/loop2
+
+```
+
+I tried to activate od-commander, adding a .odc file in /roms/odcommander. The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station). As long as there is no log, it's hard to debug...
+
+## WIFI, NETWORK, SSH
+I've bien able to connect the device to my wifi network. It may be done directly from Emulation Station frontend, but editing batocera.conf is simpler once you have access to the file in the SAHRE ext4 partition.
+```
+wifi.enabled=1
+wifi.ssid=XXXX
+wifi.key=XXXX
+```
+I plugged a TP-Link Archer T3U-plus wifi key, to the USB OTG port, with a USB A to C adapter. Emulation Station displays "Wifi: Off" but the device is connected and can be pinged.
+
+- SSH: It looks like ssh server can be enabled from batocera.conf with `system.ssh.enabled=1`, but the binary is missing from the squashfs, so the server doesn't start.
+
+- Netcat: nc binary is present. It can be enabled by creating a executable script file `/userdata/system/service/nc` and activate the service in batocera.conf. I tried few commands line to start the Netcat server. nmap shows the open port, but when I try to connect on it, it closes and remains closed. So the service start (at least to open the port), then die, and I was not able to use it.
+
+- Dropbear: I downloaded a Dropbear package from [Arch](https://archlinuxarm.org/packages/armv7h/dropbear), extracted the binary and put it in `/userdata/system/bin/`.
+
+All needed libraries where already in the squashfs: 
+```
+objdump -p dropbear-2026.95-1-armv7h.pkg/usr/bin/dropbear | grep NEEDED
+  NEEDED               libz.so.1
+  NEEDED               libcrypt.so.2
+  NEEDED               libgcc_s.so.1
+  NEEDED               libc.so.6
+  NEEDED               ld-linux-armhf.so.3
+```
+
+Add ssh key in `/userdata/system/.ssh/authorized_keys`
+
+Create a simple executable script `/userdata/system/service/dropbear` :
+
+```
+#!/bin/bash
+
+start() {
+    /userdata/system/bin/dropbear -R -D /userdata/system/.ssh -E >/userdata/system/logs/dropbear.log 2>&1
+}
+
+stop() {
+    killall dropbear
+}
+
+restart() {
+    stop
+    start
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        restart
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        ;;
+esac
+
+
+exit $?
+```
+
+Log files might help if the system doesn't start correctly (eg. missing dependancies with a Debian Dropbear binary).
+
+Enable the this new service in batocera.conf, and reboot.
+
+```
+system.services=zramswap dropbear
+system.dropbear.enabled=1
+```
+
+Then you should be able to connect to device via ssh.
+```
+ssh -i ~/.ssh/your_key root@192.168.1.XXX
+```
+
+The Dropbear server stops when the console goes in suspend mode, but it's enabled again when it wakes up. It's possible to start Dropbear from the `/boot/boot-custom.sh` in the batocera boot partition too, but it would be stopped when the console suspends.
+
+## BATOCERA BOOT PARTITION
+
+Few things to edit in the batocera boot, in batocera-boot.conf:
+
+- to replace the swap file by zram:
+
+```
+swap.enabled=1
+swap.zram.enabled=1
+swap.file.enabled=0
+```
+
+- to disable the fake ArkOS boot animation, and put back the nice Batocera default splash screen :
+
+```
+bootanimation.enabled=0
+bootanimation.shutdown=0
+```
+
+## MORE HARDWARE INFOS
+
+Once you have the shell, it's easy to get more info about the hardware. 
+
+Linux version 3.4.39 (nas@ubuntu-builder) (gcc version 6.4.1 (OpenWrt/Linaro GCC 6.4-2017.11 2017-11) ) #50 SMP PREEMPT Fri Sep 18 14:43:00 UTC 2026
+
+boot_type=1 disp_para=100 fb_base=0x46400000 cfg_base=0x0 cfg_size=0x0 config_size=38912 boot.serialno=000000000000ffffc000 console=ttyS2,115200 root=/dev/mmcblk0p5 rootwait init=/sbin/init rdinit=/init ion_cma_list=8m,32m,64m,128m,256m loglevel=4 partitions=boot-res@mmcblk0p1:env@mmcblk0p2:boot@mmcblk0p3:emusystem@mmcblk0p4:rootfs@mmcblk0p5:rootfs_data@mmcblk0p6:UDISK@mmcblk0p7 emusystem=/dev/mmcblk0p4 userdata=/dev/mmcblk0p6 gpt=1 fsck=/dev/mmcblk0p5,/dev/mmcblk0p6 systemd.unified_cgroup_hierarchy=0 systemd.debug_shell=ttyS2
+
+FSTAB
+proc		/proc	       proc     defaults	  0	 0
+devpts		/dev/pts       devpts   defaults,gid=5,mode=620	  0	 0
+tmpfs           /dev/shm       tmpfs    mode=0777         0      0
+tmpfs           /tmp           tmpfs    mode=1777         0      0
+tmpfs           /var           tmpfs    mode=1777         0      0
+tmpfs           /run           tmpfs    mode=1777         0      0
+tmpfs           /media         tmpfs    mode=1777         0      0 # to have it rw on xu4
+sysfs		/sys	       sysfs    defaults	  0	 0
+
+DISKS
+NAME         SIZE TYPE FSTYPE   MOUNTPOINT        MODEL ROTA
+loop0          8K loop squashfs /overlay/vendor            1
+mmcblk0     59,5G disk                                     0
+├─mmcblk0p1    4M part vfat     /media/Volumn              0
+├─mmcblk0p2  256K part                                     0
+├─mmcblk0p3    8M part vfat     /media/NO_LABEL            0
+├─mmcblk0p4    1G part squashfs /overlay/base              0
+├─mmcblk0p5  128M part vfat     /media/BATOCERA            0
+├─mmcblk0p6    1G part ext4     /media/SHARE               0
+└─mmcblk0p7 12,4G part vfat     /media/NO_LABEL_1          0
+zram0        128M disk          [SWAP]                     0
+
+BATOCERA
+42u-dev-7ca222bbc5 2026/09/24 21:49
+Display Resolution: 640x480
+Display Refresh Rate: 60Hz
+Data Partition Format: ext4
+Data Partition Available Space: 510M
+Network IP Address: 192.168.1.53
+Battery: 62%
+
+SWAPS
+Filename				Type		Size	Used	Priority
+/dev/zram0                              partition	131068	0	100
+
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: 1200000
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq: 1200000
+/sys/class/thermal/thermal_zone0 sunxi-therm 50
+/sys/class/power_supply/ac Mains 
+/sys/class/power_supply/battery Battery 62
+/sys/class/power_supply/usb USB 
+
+
+## FEW SHORTCUTS
+- To quit any game : press "select + start", few times.
+
+- Gamegear / Megadrive / Gameboy / Gameboy Advance / Gameboy Color / Sega Master System / Neo Geo / Neo Geo Pocket Color / PC-Engine / Playstation / Sega 100 / NES / Super NES :
+
+Press "SELECT + X" to access RetroArch config panel. It's named "ArkOS" on my device.
+Press "B" to get more options. You can find lot of information about the system and the device itself.
+Eg. RAM: 754/996MB... Fake!
+
+- Nintendo DS
+
+Press right joystick to acecss a config panel, very specific to this double screen console
+
+- PSP
+
+Press right joysticj to access PPSSPP config panel
+
+- capcom I / capcom II / capcom III / Nintendo 64
+
+I wasn't able to find any config panel.
 
 ## EXTENDING THE ROM FAT32 PARTITION
 It's usefull after burning the original image into a bigger sdcard, or to get the lost space of the end of the original 16Gb sdcard for me. Maybe it can be done simply from gparted GUI, but there is how I proceed :
@@ -276,34 +465,12 @@ Increase the fat size to the max:
 
 Unfortunately it didn't work for me, so I fixed this directly in gparted. It didn't break the boot, fine :)
 
-## VARIOUS BATOCERA STUFF
-I tried to activate od-commander, adding a .odc file in /roms/odcommander. The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station). As long as there is no log, it's hard to debug...
-
-## FEW SHORTCUTS
-- To quit any game : press "select + start", few times.
-
-- Gamegear / Megadrive / Gameboy / Gameboy Advance / Gameboy Color / Sega Master System / Neo Geo / Neo Geo Pocket Color / PC-Engine / Playstation / Sega 100 / NES / Super NES :
-
-Press "SELECT + X" to access RetroArch config panel. It's named "ArkOS" on my device.
-Press "B" to get more options. You can find lot of information about the system and the device itself.
-Eg. RAM: 754/996MB. So the chip is really a 1GB one ? Sounds great !
-
-- Nintendo DS
-
-Press right joystick to acecss a config panel, very specific to this double screen console
-
-- PSP
-
-Press right joysticj to access PPSSPP config panel
-
-- capcom I / capcom II / capcom III / Nintendo 64
-
-I wasn't able to find any config panel.
-
 ## IDEAS / TODO / ROADMAP
-- Checking the exact hardware specs, especially the RAM
-- Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.
+- ~~Checking the exact hardware specs, especially the RAM~~
+- ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
+- Remove the ArkOS misleading and fake references.
 - Trying to make the Batocera ports working
-- Testing other OS: [GoodluckOS](https://github.com/CodeZombie/goodluckOS) looks interesting but it doesn't run on my device actually
+- Fixing few bugs (translation typo, wifi 'off', favorites games...)
 - Reproducing the initial Batocera config and built, to be able to update it in the squashfs
-- Reproducing the booting chain, config and compilation
+- Reproducing the booting chain, config and compilation (U-Boot / Sunxi)
+- Testing other OS: [GoodluckOS](https://github.com/CodeZombie/goodluckOS) looks interesting but it doesn't run on my device actually
