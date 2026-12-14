@@ -373,6 +373,7 @@ bootanimation.shutdown=0
 
 Once you have the shell, it's easy to get more info about the hardware. 
 
+```
 Linux version 3.4.39 (nas@ubuntu-builder) (gcc version 6.4.1 (OpenWrt/Linaro GCC 6.4-2017.11 2017-11) ) #50 SMP PREEMPT Fri Sep 18 14:43:00 UTC 2026
 
 boot_type=1 disp_para=100 fb_base=0x46400000 cfg_base=0x0 cfg_size=0x0 config_size=38912 boot.serialno=000000000000ffffc000 console=ttyS2,115200 root=/dev/mmcblk0p5 rootwait init=/sbin/init rdinit=/init ion_cma_list=8m,32m,64m,128m,256m loglevel=4 partitions=boot-res@mmcblk0p1:env@mmcblk0p2:boot@mmcblk0p3:emusystem@mmcblk0p4:rootfs@mmcblk0p5:rootfs_data@mmcblk0p6:UDISK@mmcblk0p7 emusystem=/dev/mmcblk0p4 userdata=/dev/mmcblk0p6 gpt=1 fsck=/dev/mmcblk0p5,/dev/mmcblk0p6 systemd.unified_cgroup_hierarchy=0 systemd.debug_shell=ttyS2
@@ -409,6 +410,45 @@ Data Partition Available Space: 510M
 Network IP Address: 192.168.1.53
 Battery: 62%
 
+MEMORY
+MemTotal:         524288 kB
+MemFree:          182396 kB
+Buffers:           50224 kB
+Cached:           107300 kB
+SwapCached:            0 kB
+Active:           153060 kB
+Inactive:         121892 kB
+Active(anon):     117648 kB
+Inactive(anon):      248 kB
+Active(file):      35412 kB
+Inactive(file):   121644 kB
+Unevictable:          68 kB
+Mlocked:              68 kB
+HighTotal:             0 kB
+HighFree:              0 kB
+LowTotal:         511412 kB
+LowFree:          182396 kB
+SwapTotal:        131068 kB
+SwapFree:         131068 kB
+Dirty:                20 kB
+Writeback:             0 kB
+AnonPages:        117480 kB
+Mapped:            19712 kB
+Shmem:               472 kB
+Slab:              16748 kB
+SReclaimable:       8784 kB
+SUnreclaim:         7964 kB
+KernelStack:         712 kB
+PageTables:         1024 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      386772 kB
+Committed_AS:     205588 kB
+VmallocTotal:     499712 kB
+VmallocUsed:        5176 kB
+VmallocChunk:     247636 kB
+
 SWAPS
 Filename				Type		Size	Used	Priority
 /dev/zram0                              partition	131068	0	100
@@ -419,7 +459,7 @@ Filename				Type		Size	Used	Priority
 /sys/class/power_supply/ac Mains 
 /sys/class/power_supply/battery Battery 62
 /sys/class/power_supply/usb USB 
-
+```
 
 ## FEW SHORTCUTS
 - To quit any game : press "select + start", few times.
