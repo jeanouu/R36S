@@ -283,17 +283,21 @@ I tried to activate od-commander, adding a .odc file in /roms/odcommander. The a
 - To quit any game : press "select + start", few times.
 
 - Gamegear / Megadrive / Gameboy / Gameboy Advance / Gameboy Color / Sega Master System / Neo Geo / Neo Geo Pocket Color / PC-Engine / Playstation / Sega 100 / NES / Super NES :
+
 Press "SELECT + X" to access RetroArch config panel. It's named "ArkOS" on my device.
 Press "B" to get more options. You can find lot of information about the system and the device itself.
 Eg. RAM: 754/996MB. So the chip is really a 1GB one ? Sounds great !
 
 - Nintendo DS
+
 Press right joystick to acecss a config panel, very specific to this double screen console
 
 - PSP
+
 Press right joysticj to access PPSSPP config panel
 
 - capcom I / capcom II / capcom III / Nintendo 64
+
 I wasn't able to find any config panel.
 
 ## IDEAS / TODO / ROADMAP
