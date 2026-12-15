@@ -44,6 +44,8 @@ Let's assume the card is on /dev/sdc (check with lsblk)
 
 `sudo dd if=/dev/sdc of=~/r36s_fakeclone_orig.img bs=4M status=progress conv=noerror,sync`
 
+I burned a new 64gb sdcard with this image.
+
 ## FEL mode / sunxi-tools
 
 To enter the FEL mode, remove the sdcard and plug the usb otg port. Then:
@@ -228,7 +230,7 @@ Number of xattr ids 0
 unsquashfs -d small_out small.sqfs
 ```
 
-The SHARE ext4 volum can be mount on Linux. It contains Batocera userdata. Unlike the system that is a readonly squashfs, this volumn can be mount in rw and then modified. You may need to check and repair the filesystem. Be sure the volum is not mount before.
+The SHARE ext4 volum can be mounted in read-and-write (unlike the system that is a readonly squashfs). You may need to check and repair the filesystem first. Be sure the volum is not mounted before.
 
 `sudo losetup -o 1242300416 --sizelimit 1073741824 -f --show /dev/sdc`
 
@@ -271,7 +273,7 @@ sudo losetup -d /dev/loop2
 I tried to activate od-commander, adding a .odc file in /roms/odcommander. The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station). As long as there is no log, it's hard to debug...
 
 ## WIFI, NETWORK, SSH
-I've bien able to connect the device to my wifi network. It may be done directly from Emulation Station frontend, but editing batocera.conf is simpler once you have access to the file in the SAHRE ext4 partition.
+I've bien able to connect the device to my wifi network. It may be done directly from Emulation Station frontend, but editing batocera.conf is simpler once you have access to the file in the SAHRE ext4 partition. You may need to reboot twice, the configuration seems pushed in the batocera-boot.conf too.
 ```
 wifi.enabled=1
 wifi.ssid=XXXX
@@ -334,21 +336,24 @@ esac
 exit $?
 ```
 
-Log files might help if the system doesn't start correctly (eg. missing dependancies with a Debian Dropbear binary).
+Log files might help if the system doesn't start correctly (eg. missing dependancies with a Debian Dropbear binary). Remove the option to spare the sdcard if not needed.
 
 Enable the this new service in batocera.conf, and reboot.
+You may want to enable the zramswap script that is in `/usr/share/batocera/services/`  too.
 
 ```
 system.services=zramswap dropbear
-system.dropbear.enabled=1
 ```
 
 Then you should be able to connect to device via ssh.
 ```
 ssh -i ~/.ssh/your_key root@192.168.1.XXX
 ```
+As far as I understand Batocera documentation, Dropbear should appear as a new service that can be enabled/disabled from Emulation Station, but not on my device, where most stuff related to the system parameters have been removed or hidden.
 
-The Dropbear server stops when the console goes in suspend mode, but it's enabled again when it wakes up. It's possible to start Dropbear from the `/boot/boot-custom.sh` in the batocera boot partition too, but it would be stopped when the console suspends.
+The ssh connexion will be lost when the console goes in suspend mode, but you can connect back when it wakes up (you may need to open back the Emulation Station panel to really wake it up).
+
+It's possible to start Dropbear from the `/boot/boot-custom.sh`  or `/boot/postshare.sh`  too, in the [Batocera boot partition](https://wiki.batocera.org/launch_a_script).
 
 ## BATOCERA BOOT PARTITION
 
@@ -374,11 +379,30 @@ bootanimation.shutdown=0
 Once you have the shell, it's easy to get more info about the hardware. 
 
 ```
+cat /proc/version
 Linux version 3.4.39 (nas@ubuntu-builder) (gcc version 6.4.1 (OpenWrt/Linaro GCC 6.4-2017.11 2017-11) ) #50 SMP PREEMPT Fri Sep 18 14:43:00 UTC 2026
 
+cat /proc/cmdline
 boot_type=1 disp_para=100 fb_base=0x46400000 cfg_base=0x0 cfg_size=0x0 config_size=38912 boot.serialno=000000000000ffffc000 console=ttyS2,115200 root=/dev/mmcblk0p5 rootwait init=/sbin/init rdinit=/init ion_cma_list=8m,32m,64m,128m,256m loglevel=4 partitions=boot-res@mmcblk0p1:env@mmcblk0p2:boot@mmcblk0p3:emusystem@mmcblk0p4:rootfs@mmcblk0p5:rootfs_data@mmcblk0p6:UDISK@mmcblk0p7 emusystem=/dev/mmcblk0p4 userdata=/dev/mmcblk0p6 gpt=1 fsck=/dev/mmcblk0p5,/dev/mmcblk0p6 systemd.unified_cgroup_hierarchy=0 systemd.debug_shell=ttyS2
 
-FSTAB
+cat /proc/cpuinfo
+Processor	: ARMv7 Processor rev 5 (v7l)
+processor	: 0
+BogoMIPS	: 5714.28
+processor	: 1
+BogoMIPS	: 5714.28
+Features	: swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpv4 idiva idivt 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+Hardware	: sun8i
+Revision	: 0000
+Serial		: 0c4930303053e2690b07
+Chipid		: 00000000000000000000000000000000
+
+cat /etc/fstab
 proc		/proc	       proc     defaults	  0	 0
 devpts		/dev/pts       devpts   defaults,gid=5,mode=620	  0	 0
 tmpfs           /dev/shm       tmpfs    mode=0777         0      0
@@ -388,7 +412,7 @@ tmpfs           /run           tmpfs    mode=1777         0      0
 tmpfs           /media         tmpfs    mode=1777         0      0 # to have it rw on xu4
 sysfs		/sys	       sysfs    defaults	  0	 0
 
-DISKS
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL,ROTA
 NAME         SIZE TYPE FSTYPE   MOUNTPOINT        MODEL ROTA
 loop0          8K loop squashfs /overlay/vendor            1
 mmcblk0     59,5G disk                                     0
@@ -401,8 +425,34 @@ mmcblk0     59,5G disk                                     0
 └─mmcblk0p7 12,4G part vfat     /media/NO_LABEL_1          0
 zram0        128M disk          [SWAP]                     0
 
-BATOCERA
+lsblk
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0    8K  1 loop /overlay/vendor
+mmcblk0     179:0    0 59,5G  0 disk 
+├─mmcblk0p1 179:1    0    4M  0 part /media/Volumn
+│                                    /boot-res
+├─mmcblk0p2 179:2    0  256K  0 part 
+├─mmcblk0p3 179:3    0    8M  0 part /media/NO_LABEL
+├─mmcblk0p4 179:4    0    1G  0 part /overlay/base
+├─mmcblk0p5 179:5    0  128M  0 part /media/BATOCERA
+│                                    /boot
+├─mmcblk0p6 179:6    0    1G  0 part /usr/share/emulationstation/themes
+│                                    /media/SHARE
+│                                    /userdata
+└─mmcblk0p7 179:7    0 12,4G  0 part /media/NO_LABEL_1
+                                     /userdata/themes
+                                     /var/batocera_subdir_264123b912
+                                     /userdata/screenshots
+                                     /var/batocera_subdir_fe39e5a02e
+                                     /userdata/roms
+                                     /var/batocera_subdir_24d46ae9ca
+zram0       254:0    0  128M  0 disk [SWAP]
+
+
+batocera-version
 42u-dev-7ca222bbc5 2026/09/24 21:49
+
+batocera-info
 Display Resolution: 640x480
 Display Refresh Rate: 60Hz
 Data Partition Format: ext4
@@ -410,7 +460,7 @@ Data Partition Available Space: 510M
 Network IP Address: 192.168.1.53
 Battery: 62%
 
-MEMORY
+cat /proc/meminfo
 MemTotal:         524288 kB
 MemFree:          182396 kB
 Buffers:           50224 kB
@@ -449,17 +499,32 @@ VmallocTotal:     499712 kB
 VmallocUsed:        5176 kB
 VmallocChunk:     247636 kB
 
-SWAPS
+cat /proc/swaps
 Filename				Type		Size	Used	Priority
 /dev/zram0                              partition	131068	0	100
 
+for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq; do echo "$f: $(cat "$f")"; done
 /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: 1200000
 /sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq: 1200000
+
+for z in /sys/class/thermal/thermal_zone*; do echo "$z $(cat "$z/type" 2>/dev/null) $(cat "$z/temp" 2>/dev/null)"; done
 /sys/class/thermal/thermal_zone0 sunxi-therm 50
+
+for p in /sys/class/power_supply/*; do echo "$p $(cat "$p/type" 2>/dev/null) $(cat "$p/capacity" 2>/dev/null)"; done
 /sys/class/power_supply/ac Mains 
 /sys/class/power_supply/battery Battery 62
 /sys/class/power_supply/usb USB 
+
+lsusb -t
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=sunxi-ehci/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=sunxi-ohci/1p, 12M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=sunxi_hcd_host0/1p, 12M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/5p, 480M
+        |__ Port 001: Dev 003, If 0, Class=Vendor Specific Class, Driver=rtl88x2bu, 480M
+
 ```
+
+top / vmstat show cpu usage around 40% on the 2 cores.
 
 ## FEW SHORTCUTS
 - To quit any game : press "select + start", few times.
