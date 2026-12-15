@@ -283,7 +283,7 @@ I plugged a TP-Link Archer T3U-plus wifi key, to the USB OTG port, with a USB A 
 
 - SSH: It looks like ssh server can be enabled from batocera.conf with `system.ssh.enabled=1`, but the binary is missing from the squashfs, so the server doesn't start.
 
-- Netcat: nc binary is present. It can be enabled by creating a executable script file `/userdata/system/service/nc` and activate the service in batocera.conf. I tried few commands line to start the Netcat server. nmap shows the open port, but when I try to connect on it, it closes and remains closed. So the service start (at least to open the port), then die, and I was not able to use it.
+- Netcat: nc binary is present. To start it : 1) create a executable start script file `/userdata/system/service/nc`  2) load the service in batocera.conf with  `system.services=nc`. I tried few commands line to start this Netcat server and nmap shows the open port, but when I try to connect on it, the connection closes immediately and remains closed. So the service start (at least to open the port), then die, and I was not able to use it.
 
 - Dropbear: I downloaded a Dropbear package from [Arch](https://archlinuxarm.org/packages/armv7h/dropbear), extracted the binary and put it in `/userdata/system/bin/`.
 
@@ -338,8 +338,8 @@ exit $?
 
 Log files might help if the system doesn't start correctly (eg. missing dependancies with a Debian Dropbear binary). Remove the option to spare the sdcard if not needed.
 
-Enable the this new service in batocera.conf, and reboot.
-You may want to enable the zramswap script that is in `/usr/share/batocera/services/`  too.
+Enable this new service in batocera.conf, and reboot.
+You may want to enable the zramswap script that is in the squashfs too ( `/usr/share/batocera/services/` ).
 
 ```
 system.services=zramswap dropbear
@@ -447,7 +447,6 @@ mmcblk0     179:0    0 59,5G  0 disk
                                      /userdata/roms
                                      /var/batocera_subdir_24d46ae9ca
 zram0       254:0    0  128M  0 disk [SWAP]
-
 
 batocera-version
 42u-dev-7ca222bbc5 2026/09/24 21:49
@@ -575,7 +574,7 @@ Unfortunately it didn't work for me, so I fixed this directly in gparted. It did
 - ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
 - Remove the ArkOS misleading and fake references.
 - Trying to make the Batocera ports working
-- Fixing few bugs (translation typo, wifi 'off', favorites games...)
+- Fixing few bugs (translation typo, wifi stays in 'off', favorites games added with "Y" are forgotten...)
 - Reproducing the initial Batocera config and built, to be able to update it in the squashfs
 - Reproducing the booting chain, config and compilation (U-Boot / Sunxi)
 - Testing other OS: [GoodluckOS](https://github.com/CodeZombie/goodluckOS) looks interesting but it doesn't run on my device actually
