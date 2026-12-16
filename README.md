@@ -546,7 +546,8 @@ Press right joysticj to access PPSSPP config panel
 
 I wasn't able to find any config panel.
 
-## EXTENDING THE ROM FAT32 PARTITION
+## EXTENDING THE ROM FAT32 PARTITION - NOT WORKING
+
 It's usefull after burning the original image into a bigger sdcard, or to get the lost space of the end of the original 16Gb sdcard for me. Maybe it can be done simply from gparted GUI, but there is how I proceed :
 
 Be sure to umount the partition first, and let's assume it's on /dev/sdc1.
@@ -567,12 +568,18 @@ Increase the fat size to the max:
 
 `sudo fatresize -s 13622050816 /dev/sdc1`
 
-Unfortunately it didn't work for me, so I fixed this directly in gparted. It didn't break the boot, fine :)
+Unfortunately it didn't work for me, so I fixed this directly in gparted.
+
+But dmesg started to show errors (`Directory bread(block 26321511) failed`) when adding files up to the end of the partition. I tried to increase the partition and filesystem sizes to the max of the card (64gb) but lsblk still shows the end of the partition at ~16Gb, proof that the resize is to correctly applied. It may be related to the sunxi partition table, or it's something in the squashfs. I wasn't able to fix that yet.
+
+`autoresize=true` in batocera-boot.conf doesn't work too, there is no `parted` in the squashfs.
+
 
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
 - ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
-- Remove the ArkOS misleading and fake references.
+- Resizing the roms partition
+- Removing the ArkOS misleading and fake references.
 - Trying to make the Batocera ports working
 - Fixing few bugs (translation typo, wifi stays in 'off', favorites games added with "Y" are forgotten...)
 - Reproducing the initial Batocera config and built, to be able to update it in the squashfs
