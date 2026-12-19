@@ -1,6 +1,6 @@
 ## Exploring a fake R36S Batocera Clone
 
-> **Scope:** This repo is a short analyze of an unusual R36S clone console I get from Aliexpress. It looks like some Gaminja Clone, but it's not exactly the same (A23 chip insted of A33, slightly different motherboard...).
+> **Scope:** This repo is a short analyze of an unusual R36S clone console I get from Aliexpress. It looks like some Gaminja Clone, but it's not exactly the same (A23 chip insted of A33, slightly different motherboard...). It's still a work in progress.
 
 ##  DISCLAIMER
 This research documents the device's filesystem structure, partition layout, boot chain, operation system, and configuration management, conducted on personally owned hardware for interoperability and right-to-repair purposes. I'm not responsible of your usage of the information presented below.
@@ -574,6 +574,54 @@ But dmesg started to show errors (`Directory bread(block 26321511) failed`) when
 
 `autoresize=true` in batocera-boot.conf doesn't work too, there is no `parted` in the squashfs.
 
+
+## TRYING TO USE THE LAST PART OF THE SDCARD
+
+I replaced the 16gb original sdcard by a 64gb, so there is a 43gb space after the 16gb image.
+
+I tried to create fat32 / ext4 partitions from gparted on my computer, but it broke the boot.
+
+So I made a partition of the last 43gb directly from the R36S this way:
+
+```
+fdisk -l /dev/mmcblk0
+Disque /dev/mmcblk0 : 59,48 GiB, 63864569856 octets, 124735488 secteurs
+Unités : secteur de 1 × 512 = 512 octets
+Taille de secteur (logique / physique) : 512 octets / 512 octets
+taille d'E/S (minimale / optimale) : 512 octets / 512 octets
+Type d'étiquette de disque : dos
+Identifiant de disque : 0x3ea770aa
+
+Périphérique   Amorçage   Début      Fin Secteurs Taille Id Type
+/dev/mmcblk0p1          4524032 30535679 26011648  12,4G  b W95 FAT32
+```
+The new partition can start at 30535680.
+
+When I tried to create it from fdisk it broke the boot.
+
+So I thought to mount it with losetup, but it's not available on the squashfs. It's in [busybox](https://busybox.net/downloads/binaries/1.28.1-defconfig-multiarch/), I downloaded the lastest armlv7 version and put it in `/userdata/system/bin/`
+
+The partition can start just after the roms partition. 30535680 * 512 = 15634268160
+
+Let's create the loop1 device (loop0 exists already) and prepare it :
+
+```
+/userdata/system/bin/busybox-armv7l losetup -o 15634268160 /dev/loop1 /dev/mmcblk0
+mkfs.ext4 /dev/loop1
+mkdir -p /userdata/extra
+mount /dev/loop1 /userdata/extra
+```
+
+To mount it at boot, edit `postshare.sh` in the Batocera boot partition and add in the `start)` block:
+
+```
+/userdata/system/bin/busybox-armv7l losetup -o 15634268160 /dev/loop1 /dev/mmcblk0
+/bin/mount /dev/loop1 /userdata/extra
+```
+
+Then unfortunately I wasn't able to store roms in multiple partitions. The various ways presented in Batocera documentation were not working, the roms were not showing up in Emule Station. Maybe something has been removed from this built too, or is not compatible with loop device.
+
+So the sdcard space is there, accessible, but I still can't really use it.
 
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
