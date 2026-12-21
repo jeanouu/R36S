@@ -285,7 +285,7 @@ wifi.key=XXXX
 ```
 I plugged a TP-Link Archer T3U-plus wifi key, to the USB OTG port, with a USB A to C adapter. Emulation Station displays "Wifi: Off" but the device is connected and can be pinged.
 
-Setup of the wifi was straightforward with the v1.2-2511, while RD36_V1.2 accepted only 1 of my 2 usb a-to-c adapters, and needed the charging port to be plugged (unsure).
+I just noted some problems with my 2 USB A to C adapter: one is working on the v1.2-2511, one is working on the RD36_V1.2 (needed the charging port to be plugged, unsure)...
 
 - SSH: It looks like ssh server can be enabled from batocera.conf with `system.ssh.enabled=1`, but the binary is missing from the squashfs, so the server doesn't start.
 
