@@ -667,10 +667,10 @@ The [forensic notes](https://gist.github.com/CodeZombie/9a89c669faec17c3d11eddb1
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
 - ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
-- Resizing the roms partition
+- ~~Resizing the roms partition: KO~~
 - Removing the ArkOS misleading and fake references.
 - Trying to make the Batocera ports working
-- Fixing few bugs (translation typo, wifi stays in 'off', favorites games added with "Y" are forgotten...)
+- Fixing few bugs (translation typo, wifi stays in 'off', ~~favorites games added with "Y" are forgotten : OK finally~~...)
 - Reproducing the initial Batocera config and built, to be able to update it in the squashfs
 - Reproducing the booting chain, config and compilation (U-Boot / Sunxi)
 - Testing other OS: [GoodluckOS](https://github.com/CodeZombie/goodluckOS) looks interesting but it doesn't run on my device actually
