@@ -667,6 +667,65 @@ Try to convert the 5 bin to fex files:
 
 The [forensic notes](https://gist.github.com/CodeZombie/9a89c669faec17c3d11eddb1eede2370) of CodeZombie's [GA36-MB-Linux repo](https://github.com/CodeZombie/GA36-MB-Linux) is an absolute goldmine ! I regret to found it only now !
 
+## MOUNT ROMS PARTITION WIHT NOATIME : ALREADY BY DEFAULT
+
+Checking on [these mods](https://github.com/douglaspands/R36S-GA36-V1.2-MODS-FIX), I saw his fix about noatime mount. It's already optimized by default on my device. Good for the sdcard !
+
+```
+findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
+TARGET                   SOURCE            FSTYPE   OPTIONS
+/                        overlayfs:/overlay
+│                                          overlay  rw,noatime,lowerdir=/overlay_root/vendor:/overlay_root/base,upperdir=/overlay_root/overlay,workdir=/overlay_root/
+├─/proc                  proc              proc     rw,nosuid,nodev,noexec,relatime
+├─/sys                   sysfs             sysfs    rw,nosuid,nodev,noexec,relatime
+├─/dev                   none              devtmpfs rw,relatime,size=179792k,nr_inodes=44948,mode=755
+│ ├─/dev/pts             devpts            devpts   rw,relatime,gid=5,mode=620
+│ └─/dev/shm             tmpfs             tmpfs    rw,relatime,mode=777
+├─/boot                  /dev/mmcblk0p5    vfat     ro,relatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,errors=remount-ro
+├─/overlay               tmpfs             tmpfs    rw,relatime,size=131072k
+│ ├─/overlay/base        /dev/mmcblk0p4    squashfs ro,noatime
+│ └─/overlay/vendor      /dev/loop0        squashfs ro,relatime
+├─/tmp                   tmpfs             tmpfs    rw,relatime
+│ ├─/tmp/assets          overlayfs         overlay  rw,noatime,lowerdir=/usr/share/libretro/assets,upperdir=/userdata/assets,workdir=/userdata/.tmp/assets-workdir
+│ ├─/tmp/shaders         overlayfs         overlay  rw,noatime,lowerdir=/usr/share/batocera/shaders,upperdir=/userdata/shaders,workdir=/userdata/.tmp/shaders-workdir
+│ ├─/tmp/cores           overlayfs         overlay  rw,noatime,lowerdir=/usr/lib/libretro,upperdir=/userdata/cores,workdir=/userdata/.tmp/cores-workdir
+│ ├─/tmp/cores-info      overlayfs         overlay  rw,noatime,lowerdir=/usr/share/libretro/info,upperdir=/userdata/cores-info,workdir=/userdata/.tmp/cores-info-work
+│ ├─/tmp/datebase        overlayfs         overlay  rw,noatime,lowerdir=/usr/share/libretro/database,upperdir=/userdata/datebase,workdir=/userdata/.tmp/datebase-work
+│ ├─/tmp/cheats          overlayfs         overlay  rw,noatime,lowerdir=/usr/share/batocera/cheats,upperdir=/userdata/cheats,workdir=/userdata/.tmp/cheats-workdir
+│ ├─/tmp/overlays        overlayfs         overlay  rw,noatime,lowerdir=/usr/share/libretro/overlays,upperdir=/userdata/overlays,workdir=/userdata/.tmp/overlays-work
+│ ├─/tmp/joypads         overlayfs         overlay  rw,noatime,lowerdir=/usr/share/libretro/autoconfig,upperdir=/userdata/joypads,workdir=/userdata/.tmp/joypads-work
+│ ├─/tmp/apps            overlayfs         overlay  rw,noatime,lowerdir=/usr/share/emulationstation/apps,upperdir=/userdata/system/apps,workdir=/userdata/.tmp/apps-w
+│ └─/tmp/emulators       overlayfs         overlay  rw,noatime,lowerdir=/usr/share/emulationstation/emulators,upperdir=/userdata/system/emulators,workdir=/userdata/.
+├─/var                   tmpfs             tmpfs    rw,relatime
+│ ├─/var/batocera_subdir_24d46ae9ca
+│ │                      /dev/mmcblk0p7    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ ├─/var/batocera_subdir_fe39e5a02e
+│ │                      /dev/mmcblk0p7    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ └─/var/batocera_subdir_264123b912
+│                        /dev/mmcblk0p7    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+├─/run                   tmpfs             tmpfs    rw,relatime
+├─/media                 tmpfs             tmpfs    rw,relatime
+│ ├─/media/Volumn        /dev/mmcblk0p1    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,errors=remount-ro
+│ ├─/media/NO_LABEL      /dev/mmcblk0p3    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,flush,errors=remount-ro
+│ ├─/media/BATOCERA      /dev/mmcblk0p5    vfat     ro,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,errors=remount-ro
+│ ├─/media/NO_LABEL_1    /dev/mmcblk0p7    vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ └─/media/SHARE         /dev/mmcblk0p6    ext4     rw,noatime,data=ordered
+├─/boot-res              /dev/mmcblk0p1    vfat     rw,relatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,errors=remount-ro
+├─/userdata              /dev/mmcblk0p6    ext4     rw,noatime,data=ordered
+│ ├─/userdata/roms       /dev/mmcblk0p7[/roms]
+│ │                                        vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ ├─/userdata/screenshots
+│ │                      /dev/mmcblk0p7[/screenshots]
+│ │                                        vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ ├─/userdata/themes     /dev/mmcblk0p7[/themes]
+│ │                                        vfat     rw,noatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+│ └─/userdata/extra      /dev/loop1        ext4     rw,relatime,data=ordered
+└─/usr/share/emulationstation/themes
+                         /dev/mmcblk0p6[/system-themes]
+                                           ext4     rw,noatime,data=ordered
+```
+
+
 
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
