@@ -637,6 +637,31 @@ sed -i 's|\(<string name="[^"]*\.defaultView" value="\)[^"]*\(.*\)|\1automatic\2
 ```
 2) load the service `esfix` in batocera.conf, in `system.services=`
 
+## Extracting the script.bin
+
+Following [CodeZombie instructions](https://gist.github.com/CodeZombie/db01684d349159f1391edb7bc37720fb), I extracted 2 valid fex.
+
+From the image of the sdcard:
+
+```
+grep -obUaP "product\x00" ./r36s_128.img
+20239415:product
+20439056:product
+20442943:product
+20520976:product
+20525503:product
+```
+
+5 results. For each, substract 16 to the offsets, extract the bin from there:
+
+`dd if=r36s_128.img of=r36s_128_script_2.bin bs=1 skip=20239399 count=131072 status=progress`
+
+Try to convert the 5 bin to fex files:
+`bin2fex ./r36s_128_script.bin > ./r36s_128_script.fex`
+
+2 extracted bin were valid fex for me. Attached files.
+
+
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
 - ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
