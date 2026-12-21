@@ -637,7 +637,7 @@ sed -i 's|\(<string name="[^"]*\.defaultView" value="\)[^"]*\(.*\)|\1automatic\2
 ```
 2) load the service `esfix` in batocera.conf, in `system.services=`
 
-## Extracting the script.bin
+## Extracting the script.bin / script.fex
 
 Following [CodeZombie instructions](https://gist.github.com/CodeZombie/db01684d349159f1391edb7bc37720fb), I extracted 2 valid fex.
 
@@ -659,7 +659,9 @@ grep -obUaP "product\x00" ./r36s_128.img
 Try to convert the 5 bin to fex files:
 `bin2fex ./r36s_128_script.bin > ./r36s_128_script.fex`
 
-2 extracted bin were valid fex for me. Attached files.
+2 extracted bin were valid fex. Attached fex files. Note: RD36-v1.2 fex files are exactly the same than v1.2-2511.
+
+The [forensic notes](https://gist.github.com/CodeZombie/9a89c669faec17c3d11eddb1eede2370) of CodeZombie's [GA36-MB-Linux repo](https://github.com/CodeZombie/GA36-MB-Linux) is an absolute goldmine ! I regret to found it only now !
 
 
 ## IDEAS / TODO / ROADMAP
