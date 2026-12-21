@@ -49,13 +49,15 @@ I burned a new 64gb sdcard with this image.
 ## FEL mode / sunxi-tools
 
 To enter the FEL mode, remove the sdcard and plug the usb otg port. Then:
-dmesg
+
+`dmesg`
 
 It will show something like :
 
 Bus 003 Device 003: ID 1f3a:efe8 Allwinner Technology sunxi SoC OTG connector in FEL/flashing mode
 
 `sudo apt install sunxi-tools`
+
 `sudo sunxi-fel version`
 
 AWUSBFEX soc=00001650(A23) 00000001 ver=0001 44 08 scratchpad=00007e00 00000000 00000000
@@ -622,6 +624,18 @@ To mount it at boot, edit `postshare.sh` in the Batocera boot partition and add 
 Then unfortunately I wasn't able to store roms in multiple partitions. The various ways presented in Batocera documentation were not working, the roms were not showing up in Emule Station. Maybe something has been removed from this built too, or is not compatible with loop device.
 
 So the sdcard space is there, accessible, but I still can't really use it.
+
+## EMULATION STATION BOOTLOOP FIX
+
+I noticed that changing the gamelist view style in Emulation Station create a bootlop. To fix that, I force the automatic style this way:
+1) create a executable script file `/userdata/system/services/esfix`
+```
+#!/bin/bash
+CONFIG_FILE="/userdata/system/configs/emulationstation/es_settings.cfg"
+sed -i 's|<string name="GamelistViewStyle" value=".*" />|<string name="GamelistViewStyle" value="automatic" />|g' "$CONFIG_FILE"
+sed -i 's|\(<string name="[^"]*\.defaultView" value="\)[^"]*\(.*\)|\1automatic\2|' "$CONFIG_FILE"
+```
+2) load the service `esfix` in batocera.conf, in `system.services=`
 
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
