@@ -648,7 +648,7 @@ Following [CodeZombie instructions](https://gist.github.com/CodeZombie/db01684d3
 From the image of the sdcard:
 
 ```
-grep -obUaP "product\x00" ./r36s_128.img
+grep -obUaP "product\x00" ./r36s_fakeclone_orig.img
 20239415:product
 20439056:product
 20442943:product
@@ -656,12 +656,12 @@ grep -obUaP "product\x00" ./r36s_128.img
 20525503:product
 ```
 
-5 results. For each, substract 16 to the offsets, extract the bin from there:
+5 results. For each, substract 16 to the offsets (the "skip" param), extract the bin from there:
 
-`dd if=r36s_128.img of=r36s_128_script_2.bin bs=1 skip=20239399 count=131072 status=progress`
+`dd if=r36s_fakeclone_orig.img of=script_1.bin bs=1 skip=20239399 count=131072 status=progress`
 
 Try to convert the 5 bin to fex files:
-`bin2fex ./r36s_128_script.bin > ./r36s_128_script.fex`
+`bin2fex ./script_1.bin > ./script_1.fex`
 
 2 extracted bin were valid fex. Attached fex files. Note: RD36-v1.2 fex files are exactly the same than v1.2-2511.
 
