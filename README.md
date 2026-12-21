@@ -28,7 +28,7 @@ EMULATIONSTATION V2.13.0.0 CHMOD BUILD 20260928113258...
 - 3500mAh battery
 
 ## WHAT IT REALLY IS:
-Real hardware :
+Real hardware (main device) :
 - unknown V1.2-2511 motherboard, not referenced anywhere on R36S wiki's.
 - 16Gb sdcard
 - Allwinner A23 CPU
@@ -36,6 +36,8 @@ Real hardware :
 - 3000mAh battery
 - The real system is not ArkOS but Batocera, and it works perfectly.
 - The sdcard itself seems unreadable under Linux/Windows. On the first sight, it seems impossible to add new roms or replace the running system.
+
+Main explored device (below) has a V1.2-2511 motherbard with 1 memory chip. Later I figured out that my secondary device has a RD36_V1.2 motherboard with 2 memory chips. They are very similar (same OS, same .fex files...). I'll note the differences I found.
 
 ## MAKE A BACKUP !!!
 
@@ -67,7 +69,7 @@ AWUSBFEX soc=00001650(A23) 00000001 ver=0001 44 08 scratchpad=00007e00 00000000 
 SPI support not implemented yet for 1650 (A23)!
 No eMMC. Everything is on the sdcard.
 
-I've to continue exploring with this tool.
+I was able to use the FEL mode with the V1.2-2511 only, not with the RD36_V1.2.
 
 ## WHAT DID NOT WORK :
 I tried to replace the system by the usual R36S / R36S Clone images found on the web (ArkOS, ArkOS4clone, DarkOS, DarkOS4Clone...) and various system specifically made for A23/A33 cpu (like GoodLuckOS, TreeFrogUI ...). None of them works on this device, yet. The device doesn't boot at all, or the screen lights and that's all. I tried to keep the booloader and just replace the system, but nothing worked, yet.
@@ -282,6 +284,8 @@ wifi.ssid=XXXX
 wifi.key=XXXX
 ```
 I plugged a TP-Link Archer T3U-plus wifi key, to the USB OTG port, with a USB A to C adapter. Emulation Station displays "Wifi: Off" but the device is connected and can be pinged.
+
+Setup of the wifi was straightforward with the v1.2-2511, while RD36_V1.2 accepted only 1 of my 2 usb a-to-c adapters, and needed the charging port to be plugged (unsure).
 
 - SSH: It looks like ssh server can be enabled from batocera.conf with `system.ssh.enabled=1`, but the binary is missing from the squashfs, so the server doesn't start.
 
