@@ -725,7 +725,21 @@ TARGET                   SOURCE            FSTYPE   OPTIONS
                                            ext4     rw,noatime,data=ordered
 ```
 
+## FIXING THE LED: FAIL
 
+The green led while playing is really annoying, too powerful. I put some tape on it as soon as I get the console. Then I tried to fix that, in vain.
+
+`dmesg` shows errors :
+```
+[    0.530001] led_sysconfig_para: led_used script_get_item  err. 
+[    0.536692] sunxi_led_init: led_sysconfig_para error
+```
+
+`/sys/class/leds/` is empty, and other interesting paths have no effects or are not writable.
+
+Updating the .fex has no effects. Direct injection in GPIOs didn't worked.
+
+I'll let the tape on...
 
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
