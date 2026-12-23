@@ -276,7 +276,7 @@ sudo losetup -d /dev/loop2
 
 I tried to activate od-commander, adding a .odc file in /roms/odcommander. The app appeared in emustation, but doesn't start (it displays a black screens and return to emu station). As long as there is no log, it's hard to debug...
 
-## WIFI, NETWORK, SSH
+## WIFI NETWORK
 I've bien able to connect the device to my wifi network. It may be done directly from Emulation Station frontend, but editing batocera.conf is simpler once you have access to the file in the SAHRE ext4 partition. You may need to reboot twice, the configuration seems pushed in the batocera-boot.conf too.
 ```
 wifi.enabled=1
@@ -286,6 +286,45 @@ wifi.key=XXXX
 I plugged a TP-Link Archer T3U-plus wifi key, to the USB OTG port, with a USB A to C adapter. Emulation Station displays "Wifi: Off" but the device is connected and can be pinged.
 
 I just noted some problems with my 2 USB A to C adapter: one is working on the v1.2-2511, one is working on the RD36_V1.2 (needed the charging port to be plugged, unsure)...
+
+My wifi key needs to have the powersave off in order to work correctly.
+
+I created this executable strict `/userdata/system/services/wifipowersave` and activated it in `/userdata/system/batocera.conf`, line `system.services=wifipowersave` :
+
+```
+#!/bin/bash
+start() {
+    iw dev wlan0 set power_save off
+}
+
+stop() {
+    iw dev wlan0 set power_save on
+}
+
+restart() {
+    stop
+    start
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        restart
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        ;;
+esac
+
+exit $?
+```
+
+## SSH
 
 - SSH: It looks like ssh server can be enabled from batocera.conf with `system.ssh.enabled=1`, but the binary is missing from the squashfs, so the server doesn't start.
 
@@ -344,7 +383,7 @@ exit $?
 
 Log files might help if the system doesn't start correctly (eg. missing dependancies with a Debian Dropbear binary). Remove the option to spare the sdcard if not needed.
 
-Enable this new service in batocera.conf, and reboot.
+Enable this new service in `/userdata/system/batocera.conf`, and reboot.
 You may want to enable the zramswap script that is in the squashfs too ( `/usr/share/batocera/services/` ).
 
 ```
