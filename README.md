@@ -780,6 +780,40 @@ Updating the .fex has no effects. Direct injection in GPIOs didn't worked.
 
 I'll let the tape on...
 
+## SOME VOLTAGE FROM THE ORIGINAL FIRMWARE
+
+Comparing voltage to [CodeZombie reference](https://gist.github.com/CodeZombie/9a89c669faec17c3d11eddb1eede2370) :
+
+```
+for r in /sys/class/regulator/regulator.*; do
+     printf "%-15s current: %s | min: %s | max: %s \n" "$(cat $r/name 2>/dev/null)" "$(cat $r/microvolts 2>/dev/null)" "$(cat $r/min_microvolts 2>/dev/null)" "$(cat $r/max_microvolts 2>/dev/null)"
+done
+```
+```
+dummy           current:  | min:  | max:  
+axp22_dcdc1     current: 3000000 | min: 1600000 | max: 3400000 
+axp22_dldo1     current: 700000 | min: 700000 | max: 3300000 
+axp22_dldo2     current: 700000 | min: 700000 | max: 3300000 
+axp22_dldo3     current: 2800000 | min: 700000 | max: 3300000 
+axp22_dldo4     current: 700000 | min: 700000 | max: 3300000 
+axp22_eldo1     current: 700000 | min: 700000 | max: 3300000 
+axp22_eldo2     current: 1800000 | min: 700000 | max: 3300000 
+axp22_eldo3     current: 700000 | min: 700000 | max: 3300000 
+axp22_dc5ldo    current: 1100000 | min: 700000 | max: 1400000 
+axp22_ldoio0    current: 3800000 | min: 700000 | max: 3300000 
+axp22_ldoio1    current: 3800000 | min: 700000 | max: 3300000 
+axp22_dcdc2     current: 1100000 | min: 600000 | max: 1540000 
+axp22_dc1sw     current: 700000 | min: 0 | max: 0 
+axp22_dcdc3     current: 1240000 | min: 600000 | max: 1860000 
+axp22_dcdc4     current: 1100000 | min: 600000 | max: 1540000 
+axp22_dcdc5     current: 1500000 | min: 1000000 | max: 2550000 
+axp22_rtc       current: 3000000 | min: 3000000 | max: 3000000 
+axp22_aldo1     current: 3000000 | min: 700000 | max: 3300000 
+axp22_aldo2     current: 2500000 | min: 700000 | max: 3300000 
+axp22_aldo3     current: 3000000 | min: 700000 | max: 3300000
+```
+same min/max, but a new aldo3 here.
+
 ## IDEAS / TODO / ROADMAP
 - ~~Checking the exact hardware specs, especially the RAM~~
 - ~~Investigating the swap. It looks like it's in a file actually. I would like to try Zram instead.~~
